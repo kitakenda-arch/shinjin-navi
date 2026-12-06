@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c93b25">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="新人ナビ">
+<title>新人ナビ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   everyday：新人が勤務前にスマホでさっと開く、やさしくて頼れる道具
+   IDEA    お店のスタンプカード。覚えた項目に朱色のハンコがたまり、テストに受かると「合格」のハンコ
+   PICTURE ホーム上部の「研修スタンプカード」。章ごとの列にハンコが並ぶ
+   COLOUR  白地と墨の文字、朱（のれん・ハンコ・主ボタン）、藍（ポイント・リンク）
+   TYPE    見出し Zen Maru Gothic、本文 BIZ UDPゴシック（読みやすさを重視したUDフォント）
+   LAYOUT  上にのれん、下にタブ。スマホは1列、広い画面はスタンプカードと一覧の2列 */
+:root{--bg:#fff;--ink:#1f1b17;--sub:#665d55;--line:#e6dfd7;--card:#fff;--soft:#f4f1ed;--noren:#c93b25;--shu:#cf3e27;--shu-soft:#fcebe7;--ai:#1f4e8c;--ai-soft:#e8eff8;--ok:#1b7a52;--ok-soft:#e4f3eb;--ng:#a8361c;--mark:#ffe7a3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141210;--ink:#f2ede6;--sub:#b6ab9f;--line:#3b342d;--card:#1c1916;--soft:#25211c;--noren:#a8321f;--shu:#ff6d50;--shu-soft:#371c15;--ai:#97baf0;--ai-soft:#1a2535;--ok:#63d2a0;--ok-soft:#14291f;--ng:#ff9176;--mark:#5d4b13}}
+:root[data-theme=dark]{--bg:#141210;--ink:#f2ede6;--sub:#b6ab9f;--line:#3b342d;--card:#1c1916;--soft:#25211c;--noren:#a8321f;--shu:#ff6d50;--shu-soft:#371c15;--ai:#97baf0;--ai-soft:#1a2535;--ok:#63d2a0;--ok-soft:#14291f;--ng:#ff9176;--mark:#5d4b13}
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "BIZ UDPGothic","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big,.brand b,.badge{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif;line-height:1.3;margin:0;word-break:auto-phrase}
+a{color:var(--ai)}
+button,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+main:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.noren{position:relative;background:var(--noren);color:#fff;padding:12px max(16px,4vw) 26px}
+.noren::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,transparent calc(25% - 1.5px),var(--bg) 0 calc(25% + 1.5px),transparent 0 calc(50% - 1.5px),var(--bg) 0 calc(50% + 1.5px),transparent 0 calc(75% - 1.5px),var(--bg) 0 calc(75% + 1.5px),transparent 0)}
+.noren-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand svg{width:40px;height:40px;flex:none}
+.brand small{display:block;font-size:13px;line-height:1.3}
+.brand b{display:block;font-size:24px}
+.who{border:1.5px solid rgba(255,255,255,.75);background:transparent;color:#fff;border-radius:999px;padding:5px 16px;min-height:44px;cursor:pointer;text-align:right;line-height:1.3}
+.who small{display:block;font-size:13px}
+</style>
+<header class="noren">
+  <div class="noren-in">
+    <a class="brand" href="#home" aria-label="新人ナビ ホームへ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><circle cx="20" cy="20" r="7" fill="#c93b25"/><path d="M20 6v4M20 30v4M6 20h4M30 20h4M10.1 10.1l2.8 2.8M27.1 27.1l2.8 2.8M10.1 29.9l2.8-2.8M27.1 12.9l2.8-2.8" stroke="#c93b25" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span><small id="store">○○店</small><b>新人ナビ</b></span>
+    </a>
+    <button class="who" id="who" type="button" data-act="switch">ようこそ</button>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:18px max(16px,4vw) 28px}
+.narrow{max-width:680px;margin:0 auto}
+.staff{max-width:1080px;margin:0 auto}
+.home{display:grid;gap:18px}
+.col{display:grid;gap:16px}
+@media (min-width:860px){.home{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.home>div:first-child{position:sticky;top:16px}}
+.h1{font-size:clamp(26px,6vw,34px);margin:4px 0 6px;text-wrap:balance}
+.h2{font-size:19px;margin:0 0 6px}
+.h3{font-size:17px;margin:0 0 6px}
+.sub{color:var(--sub);font-size:14px}
+.note{color:var(--sub);font-size:13px;margin-top:20px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:inherit;text-decoration:none}
+.narrow>.card,.staff>.card,.narrow>.sc,.narrow>.duo{margin-top:14px}
+.back{display:inline-block;padding:10px 0;font-size:15px;font-weight:700;text-decoration:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sc{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px 18px}
+.sc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.sc-top h2{font-size:20px}
+.sc-row{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.sc-cat{font-size:14px;font-weight:700;line-height:1.35}
+.sc-cat small{display:block;color:var(--sub);font-weight:400;font-size:13px}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.slot{--s:clamp(36px,10.5vw,46px);width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;border:1.5px dashed var(--line);color:var(--sub);font-size:13px;text-decoration:none}
+.slot.on{border-color:transparent;color:var(--shu)}
+.hanko{width:100%;height:100%;transform:rotate(var(--r,0deg))}
+.slot.new .hanko{animation:press .55s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes press{0%{transform:scale(1.8) rotate(var(--r,0deg));opacity:0}60%{transform:scale(.9) rotate(var(--r,0deg));opacity:1}100%{transform:scale(1) rotate(var(--r,0deg))}}
+.sc-total{display:flex;align-items:center;gap:14px;padding-top:12px;line-height:1.5;word-break:auto-phrase}
+.big{font-size:clamp(40px,10vw,56px);line-height:1;color:var(--shu);white-space:nowrap}
+.big small{font-size:.45em;color:var(--sub)}
+@media (max-width:560px){.sc-row{grid-template-columns:1fr;gap:6px}.sc-cat{display:flex;gap:8px;align-items:baseline}}
+.list{list-style:none;margin:0;padding:0}
+.row{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.list>.row:first-child{border-top:0}
+.row-a{display:flex;gap:12px;align-items:center;flex:1;color:inherit;text-decoration:none;min-height:48px}
+.row-t{display:grid;gap:1px;flex:1;color:inherit;text-decoration:none;line-height:1.55}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px dashed var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--shu)}
+.dot.on{border:2px solid var(--shu)}
+.dot.x{border:2px solid var(--sub);color:var(--sub)}
+.num{font-weight:700;white-space:nowrap}
+.bar{display:block;height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--shu);border-radius:99px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.search{display:flex;gap:8px}
+.search input,.field{flex:1;font-size:16px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.field{display:block;width:100%}
+textarea.field{min-height:96px;resize:vertical;font-size:14px;line-height:1.5}
+.search input:focus,.field:focus{border-color:var(--ai);outline:none;box-shadow:0 0 0 3px var(--ai-soft)}
+.btn{min-height:48px;padding:10px 18px;border:0;border-radius:12px;background:var(--noren);color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:44px;padding:8px 14px;flex:none}
+.btn.wide{display:block;width:100%;margin-top:18px}
+.link{background:none;border:0;color:var(--ai);text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:15px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.spread{justify-content:space-between}
+.duo{display:grid;gap:12px}
+@media (min-width:480px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cta{display:grid;gap:4px;align-content:start;width:100%;text-align:left;background:var(--shu-soft);border-color:transparent;cursor:pointer;line-height:1.55}
+.cta b{font-family:"Zen Maru Gothic",sans-serif;font-size:19px}
+.lead{font-size:18px;line-height:1.7;margin:0 0 10px}
+.no{margin:6px 0 0;color:var(--shu);font-weight:700;font-size:14px}
+.status{display:inline-block;font-size:14px;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--sub);margin:0 0 12px}
+.status.on{background:var(--shu-soft);color:var(--shu);font-weight:700}
+.steps{list-style:none;counter-reset:s;margin:4px 0 16px;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:"Zen Maru Gothic",sans-serif;font-size:22px;line-height:1.4;color:var(--shu)}
+.steps.sm li{padding:8px 0}
+.steps.sm li::before{font-size:18px}
+.sec{margin:20px 0}
+.sec p{margin:6px 0}
+.dots{padding-left:1.2em;margin:6px 0}
+.dots li{margin:5px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:4px 0}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-size:14px}
+.tbl td:first-child{font-weight:700}
+@media (max-width:600px){.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl tr{padding:10px 0;border-bottom:1px solid var(--line)}.tbl tr:first-child{border-top:1px solid var(--line)}.tbl td{border:0;padding:2px 0}.tbl td+td::before{content:attr(data-l);display:block;color:var(--sub);font-size:13px;font-weight:400;line-height:1.5;margin-top:4px}}
+.box{border-radius:14px;padding:14px 16px;margin:12px 0}
+.box h3{font-size:16px;margin-bottom:4px}
+.box p{margin:0}
+.box.ask{background:var(--shu-soft);border:2px solid var(--shu)}
+.box.ask h3{color:var(--shu)}
+.box.pt{background:var(--ai-soft)}
+.box.pt h3{color:var(--ai)}
+.box.ngx{background:var(--soft)}
+.quiz{margin-top:22px;padding-top:14px;border-top:2px solid var(--ink)}
+.qt{font-weight:700;font-size:17px;margin:4px 0 8px}
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:8px 0;padding:12px 14px;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;line-height:1.6}
+@media (hover:hover){.choice:hover:not([disabled]){border-color:var(--ai)}}
+.choice[disabled]{cursor:default}
+.mk{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice.right .mk{background:var(--ok);color:var(--card)}
+.choice.wrong{border-color:var(--ng);background:var(--shu-soft)}
+.choice.wrong .mk{background:var(--ng);color:var(--card)}
+.choice.sel{border-color:var(--ai);background:var(--ai-soft)}
+.choice.sel .mk{background:var(--ai);color:var(--card)}
+.fb{border-radius:12px;padding:12px 14px;margin-top:10px}
+.fb.ok{background:var(--ok-soft)}
+.fb.ok b{color:var(--ok)}
+.fb.no{background:var(--shu-soft)}
+.fb.no b{color:var(--ng)}
+.fb p{margin:4px 0 0}
+.rel{margin-top:22px}
+.rel ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rel a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--ai-soft);text-decoration:none;font-weight:700;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
+.pn a{text-decoration:none;font-weight:700;padding:8px 0;max-width:48%}
+.pn a:last-child{text-align:right}
+.qbar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.qbar i{display:block;height:100%;background:var(--shu)}
+.result{display:flex;align-items:center;gap:20px;margin:10px 0 12px}
+.badge{display:grid;place-items:center;flex:none;width:84px;height:84px;border-radius:50%;border:4px double currentColor;font-size:22px;transform:rotate(-8deg)}
+.result.pass .badge{color:var(--shu)}
+.result.fail .badge{color:var(--sub);font-size:17px}
+.miss p{margin:4px 0}
+.miss+.miss{margin-top:10px}
+.tick{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px dashed var(--line);background:transparent;color:var(--shu);display:grid;place-items:center;cursor:pointer;padding:0}
+.tick.on{border-color:transparent}
+.cards{display:grid;gap:12px;margin-top:12px}
+@media (min-width:720px){.staff .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.person{display:grid;gap:4px;width:100%;text-align:left;cursor:pointer}
+.p-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.p-top b{font-size:19px}
+.p-meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--sub)}
+.p-meta b{color:var(--ink);font-size:17px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.tag.lead{background:var(--ai-soft);color:var(--ai)}
+.tag.ok{background:var(--shu-soft);color:var(--shu);font-weight:700}
+.add label,.imp label{display:block;margin-bottom:8px}
+.imp{display:grid;gap:10px}
+.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.more form{display:grid;gap:10px;margin-top:8px}
+.url{font-size:13px;color:var(--sub);word-break:break-all;margin:10px 0 0}
+.lock{display:grid;gap:10px;margin-top:14px}
+.lock label{font-weight:700}
+.err{color:var(--ng);font-weight:700;margin:0}
+.hint{background:var(--ai-soft);color:var(--ai);border-radius:10px;padding:8px 12px;margin:0;font-size:14px}
+.cloud{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14px;line-height:1.6}
+.cloud.ok{background:var(--ok-soft);color:var(--ok)}
+.cloud.ng{background:var(--shu-soft);color:var(--ng)}
+.clbar{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-top:14px;padding:8px 8px 8px 14px;min-height:60px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.6}
+.clbar span{flex:1 1 0}
+.cl{display:grid;gap:10px}
+.cl p{margin:0}
+.cl label{font-weight:700}
+select{font:inherit;color:inherit}
+.edit{display:grid;gap:6px}
+.edit>label,.edit .lbl{font-weight:700;margin:10px 0 0}
+.edit .lbl{margin:4px 0 0}
+.edit label small{font-weight:400;color:var(--sub);font-size:13px}
+.edit .req{color:var(--shu);font-weight:700}
+.edit textarea.field{min-height:0;font-size:16px;line-height:1.7}
+.edit .qh{margin:18px 0 0}
+.edit>.btn.ghost{justify-self:start}
+.qf{display:grid;gap:6px;border:1px solid var(--line);border-radius:12px;padding:6px 14px 14px;margin:8px 0 0;min-width:0}
+.qf legend{font-weight:700;padding:0 6px}
+.qf>label{font-weight:700;margin-top:6px}
+.opt{display:flex;align-items:center;gap:8px}
+.opt input[type=radio]{width:24px;height:24px;margin:0;accent-color:var(--shu);flex:none}
+.opt .field{min-width:0}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.chk input{width:22px;height:22px;margin:0;accent-color:var(--shu);flex:none}
+.rels{display:grid;margin-top:6px}
+.hint{margin:2px 0 0}
+.hint summary{cursor:pointer;color:var(--ai);font-size:14px;min-height:44px;display:flex;align-items:center}
+.hint pre{white-space:pre-wrap;background:var(--soft);padding:10px 12px;border-radius:10px;font:inherit;font-size:14px;line-height:1.8;margin:4px 0 8px}
+.edbar{margin:4px 0 14px}
+.mvb{display:flex;gap:6px;flex:none}
+.mvb .btn{min-width:44px;padding:8px 0}
+.addi{margin-top:10px}
+.h2a{color:inherit;text-decoration:none}
+.h2a::after{content:' ›';color:var(--sub)}
+.got{display:grid;gap:2px;margin:0}
+.got b{font-size:17px}
+.btns.full .btn{flex:1 1 100%}
+.row-t small{display:block;color:var(--sub);font-size:14px}
+</style>
+<main id="view" class="wrap" tabindex="-1"><p>読み込み中…</p></main>
+<noscript><p class="wrap">このアプリを使うには、JavaScriptを有効にしてください。</p></noscript>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs[hidden]{display:none}
+.tabs a{flex:1;max-width:150px;display:grid;justify-items:center;gap:1px;padding:8px 4px 9px;min-height:60px;font-size:13px;color:var(--sub);text-decoration:none}
+.tabs a[aria-current=page]{color:var(--shu);font-weight:700}
+.tabs svg{width:24px;height:24px}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:6;transform:translate(-50%,16px);opacity:0;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<nav id="tabs" class="tabs" aria-label="メニュー" hidden></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+// ===== 1. お店とマニュアル =====
+// 店名は伏せて「○○店」とする。テストの合格ラインは8割
+const STORE = '○○店';
+// アプリのアドレス。GitHub Pages に置いたときは、そのページ自身のアドレスを使う
+// クラウド保存（Firebase）も、GitHub Pages に置いたときだけ使う
+const HOSTED = location.hostname.endsWith('.github.io');
+const APP = HOSTED ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://claude.ai/artifact/QT7dX4BjfPmNeDcL1GiPMw';
+const PASS = 0.8;
+const CH_MAX = 10;
+// 1項目 = title:名前 / sum:ひとことで / kw:検索用の言葉 / steps:手順 / secs:表や補足 / ask:自分で判断せず確認すること
+//          point:コツ / ng:よくある間違い / rel:関連する項目 / qs:テスト問題（1問目が理解度チェック。a は正解の番号、0から数える）
+// 文中の [[b1]] は、その項目へのリンクになる
+const CATS = [
+  {id:'kihon', name:'接客の基本', note:'ご来店からお見送りまで'},
+  {id:'bamen', name:'場面別の対応', note:'迷いやすい場面の答え方'},
+  {id:'kitchen', name:'キッチン・衛生', note:'置き場所・盛り付け・手洗い', desc:'キッチンの仕事は、できるようになるまでつきっきりで教えます。'},
+  {id:'shift', name:'開店・閉店', note:'オープン・引き継ぎ・ラスト'},
+  {id:'other', name:'その他の対応', note:'デリバリー・テイクアウトとイレギュラー'}
+];
+const ITEMS = [
+  {id:'k1', cat:'kihon', title:'ご来店とご案内',
+   sum:'扉が開いた音がしたら、声をかける前にお客様を見て手助けが必要か判断し、案内機で受付してもらう。',
+   kw:'いらっしゃいませ 案内 受付 機械 案内機 入口 扉 二重扉 席 5名 6名 10名 大人数 団体 車いす ベビーカー 抱っこ お年寄り 子ども用いす 満席 待ち時間',
+   steps:['扉が開いた音がしたら、声をかける前にお客様を見て、小さなお子様、車いすやベビーカー、お年寄りなど、手助けが必要なお客様がいないか確かめる','「いらっしゃいませ。機械の方で受付をお願いします」と声をかける','お客様から席の希望を言われたら、その席にご案内する','小さなお子様がいれば、子ども用いすを使うか聞く（→ [[b1]]）','5名以上のお客様や、手助けが必要なお客様には、下の対応をする'],
+   secs:[
+     {h:'5名以上のお客様', ul:['店の席は基本4名席なので、5名以上だと機械が席をバラバラに案内してしまう','正確な人数とお子様の数を聞き、その人数が入る席を、席どうしをくっつけてご案内する','みんなで食べられるようにテーブルのセッティングをし直し、注文用のタブレットは1つにまとめる','10名など、どうしても入らない場合は、できるだけ近い席どうしをご案内する']},
+     {h:'車いす・ベビーカー・お年寄り・小さなお子様を抱いたお客様', ul:['入口は二重扉で重く開けにくいので、扉を開ける','扉が開くと風の音がするので、そのときにお客様を見て、手助けが必要か判断する','車いすやベビーカーのまま入店されたら：テーブルとソファーが半分ずつの席にご案内し、椅子をどかしてスペースを作る','車いすやベビーカーを置いて入店されたら：待機スペースに丁寧に置き、忘れないようにお客様に声をかける','お帰りの際も、扉を開けてもう一度サポートする']}],
+   ask:'満席で待ち時間を聞かれたときなど、分からないことは自分の感覚で答えず、時間帯責任者に確認する。',
+   point:'扉が開いた音がしたら、声をかける前にお客様を見る。手助けが必要かどうかは、そこで気づける。',
+   ng:'声をかけるだけで、お客様の様子を見ていない。5名以上のお客様を、機械の案内のままバラバラの席に座らせてしまう。',
+   rel:['b1','b2'],
+   qs:[
+     {t:'6名のお客様が来店された。正しい対応は？', c:['機械が案内した席に、そのまま座ってもらう','人数とお子様の数を聞き、席をくっつけて一緒に座れるようにご案内する','4名と2名に分かれて座ってもらうようお願いする'], a:1, why:'店の席は基本4名席なので、機械の案内のままだとバラバラになる。席をくっつけ、注文用のタブレットも1つにまとめる。'},
+     {t:'車いすのまま入店されたお客様は、どの席にご案内する？', c:['機械が案内した席に、そのままご案内する','テーブルとソファーが半分ずつの席にご案内し、椅子をどかしてスペースを作る','ソファー席にご案内し、車いすから移ってもらう'], a:1, why:'車いすやベビーカーのまま入店されたら、テーブルとソファーが半分ずつの席にご案内し、椅子をどかしてスペースを作る。'},
+     {t:'満席で「どのくらい待ちますか？」と聞かれた。正しい対応は？', c:['「10分くらいです」と自分の感覚で答える','自分の感覚で答えず、時間帯責任者に確認する','「すぐ空くと思います」と答える'], a:1, why:'分からないことは自分の感覚で答えず、時間帯責任者に確認する。'}]},
+  {id:'k2', cat:'kihon', title:'注文の受け方',
+   sum:'注文はお客様がタブレットで入れる。呼ばれたら席へ行き、注文のしかたの説明や注文の確認を手伝う。',
+   kw:'注文 オーダー タブレット 番号 メニュー表 呼び出し 店員呼び出し 質問 要望 品切れ 取り除く 抜き',
+   steps:['お客様には、メニュー表に書いてある番号をタブレットに打ち込んで注文してもらう','店員呼び出しや口頭で呼ばれたら、すぐに席へ行く','質問や要望を最後まで聞く','新人でも対応してよいこと（注文のしかたの説明、注文ができているかの確認）は、丁寧に対応する','食材を取り除けるかの質問は、「確認いたします」と伝えて必ず時間帯責任者に確認し、責任者に対応してもらう（→ [[b3]]）','それ以外でも、分からないことや困ったことがあれば時間帯責任者に報告し、代わってもらう'],
+   secs:[{h:'よくある質問・要望', tbl:[['質問・要望','対応'],['注文のしかたが分からない','新人でも対応してよい。番号を打ち込む方法を丁寧に説明する'],['この商品を2つ注文したい','新人でも対応してよい。タブレットでの入れ方を説明する'],['注文ができているか確かめたい','新人でも対応してよい。丁寧に確認する'],['〇〇はもうなくなりましたか？','時間帯責任者に確認する'],['この食材を取り除けますか？','必ず時間帯責任者に確認し、責任者に対応してもらう']]}],
+   ask:'食材を取り除けるかは、必ず時間帯責任者に確認して対応してもらう。品切れなど、分からないことや困ったことも、時間帯責任者に報告して代わってもらう。',
+   point:'呼ばれたらすぐに席へ行く。注文のしかたの説明と、注文ができているかの確認は、新人でも丁寧に対応してよい。',
+   ng:'品切れや、食材を取り除けるかを、自分の判断で答えてしまう。',
+   rel:['b3','b4'],
+   qs:[
+     {t:'お客様に「この食材を取り除けますか？」と聞かれた。正しい対応は？', c:['「たぶん大丈夫です」と答えて、そのまま注文してもらう','「確認いたします」と伝え、時間帯責任者に確認して対応してもらう','「できません」と断る'], a:1, why:'取り除けるかどうかは自分で判断せず、必ず時間帯責任者に確認して対応してもらう。新人が対応してよいのは、注文のしかたの説明と、注文ができているかの確認。'},
+     {t:'お客様は、どうやって注文する？', c:['店員が席で注文を聞いて、伝票に書く','メニュー表に書いてある番号を、お客様がタブレットに打ち込む','レジで先に注文して支払う'], a:1, why:'注文はお客様がタブレットで入れる。メニュー表に書いてある番号を打ち込んでもらう。'},
+     {t:'「〇〇はもうなくなりましたか？」と聞かれた。正しい対応は？', c:['自分の記憶で「まだあります」と答える','時間帯責任者に確認する','タブレットで注文できるか試してもらう'], a:1, why:'品切れなど分からないことは自分の判断で答えず、時間帯責任者に確認する。'}]},
+  {id:'k3', cat:'kihon', title:'料理の提供',
+   sum:'デシャップのディスプレイで卓番と料理を確かめ、表示を消してから運ぶ。料理名を伝えて、お客様の前にきれいに置く。',
+   kw:'提供 配膳 デシャップ ディスプレイ 卓番 大盛り 普通盛り 異物 ピザ ピザカッター サラダ トング 魚介 殻入れ スープパスタ お盆 利き手 熱い ドリア 窯焼き 紙エプロン トッピング',
+   steps:['デシャップに料理が出たら、すぐ近くの注文確認ディスプレイで、何番卓の料理かを確かめる','料理が間違っていないか（普通盛り・大盛り、見た目、異物が入っていないか）をしっかりチェックする','持っていく前に、ディスプレイの該当する料理を押して消す（消すと配膳完了の合図になる）','必要な物を一緒に持っていく（下の表）','席で料理名を伝え、該当するお客様の前に、料理がきれいに見えるように置く','トッピングなどがついている料理は、使い方や食べ方を伝える','料理を出したときに、紙エプロンが必要かなども確認する'],
+   secs:[
+     {h:'一緒に持っていく物', tbl:[['料理','持っていく物'],['ピザ','ピザカッターと、席の人数分の取り皿'],['サラダ','トングと、人数分の取り皿'],['殻が出る魚介系','殻入れ']]},
+     {h:'運び方と置き方', ul:['スープパスタは、危ないので必ず利き手で持って運ぶ','お盆で運ぶときは、利き手ではない方の腕に乗せ、重いものを肘側にする','ドリアや窯焼きなど熱い料理は、「大変お熱いのでお気を付けください」と声をかける','小さなお子様がいる席では、熱い料理をお子様の手が届かないところに置く。親御様に「こちらに置いてもよろしいですか？」と確認してから置く']}],
+   ask:'料理の場所や料理そのものが間違っている、異物が入っているなど、分からないときはキッチンの人か時間帯責任者に聞く。',
+   point:'ディスプレイの表示を消すのは、確かめてから持っていく前。消すと配膳完了の合図になる。',
+   ng:'卓番や盛り（普通盛り・大盛り）を確かめずに運ぶ。ディスプレイの表示を消し忘れる。',
+   rel:['b6','b1'],
+   qs:[
+     {t:'デシャップに料理が出た。まずすることは？', c:['すぐに席へ運ぶ','ディスプレイで何番卓の料理かを確かめ、料理に間違いがないかチェックする','先にディスプレイの表示を消す'], a:1, why:'卓番と盛り、見た目、異物がないかを確かめてから、表示を消して運ぶ。先に消すと、間違いに気づかないまま配膳完了になってしまう。'},
+     {t:'ピザを運ぶとき、一緒に持っていく物は？', c:['トングと、取り皿1枚','ピザカッターと、席の人数分の取り皿','殻入れ'], a:1, why:'ピザはピザカッターと人数分の取り皿、サラダはトングと人数分の取り皿、殻が出る魚介系は殻入れを持っていく。'},
+     {t:'スープパスタはどう運ぶ？', c:['お盆に乗せて、利き手ではない方の腕で運ぶ','危ないので、必ず利き手で持って運ぶ','ほかの料理と一緒に、一度に運ぶ'], a:1, why:'スープパスタは危ないので、必ず利き手で持って運ぶ。'}]},
+  {id:'k4', cat:'kihon', title:'お会計',
+   sum:'伝票を読み込んだら、ポイントカード → クーポン・金券 → 支払い方法の順に確認する。',
+   kw:'お会計 会計 レジ 伝票 番号札 ポイントカード dポイント 楽天ポイント Tポイント Vポイント クーポン 金券 グルメカード JCB お釣り 現金 カード QRコード 交通系 QUICPay iD 個別会計 未収一覧 再発行 領収書 レシート',
+   sl:'手順（基本の流れ）',
+   steps:['お客様の客席伝票（番号札）をレジで読み込む','「ありがとうございます。dポイントや楽天ポイント、Tポイント、Vポイントなどのポイントカードはお持ちですか？」と声をかける','ポイントカードがあれば、カードやアプリのバーコードをスキャンする。なければ「失礼いたしました」と伝える','クーポンや金券がないかを確認し、あれば読み取るか登録する','「お会計」ボタンを押し、お客様に支払い方法を選んでもらう'],
+   secs:[
+     {h:'ポイントカード・クーポン・金券', ul:['Tポイントカードはバーコードがないので、クレジット決済の端末で磁気を読み取る','QRコードのあるクーポンや金券：レジの「クーポンQR読み取り」ボタンを押して読み取る','QRコードのない金券（グルメカード、JCBなど）：レジの「金券」を押し、受け取った枚数を登録する','お釣り：グルメカードはお釣りが出る。ほかの金券はお釣りが出ない','金券の保管：お店独自の金券は、日付スタンプを押し、対応した人の名前と日付を書いて、端を切って保管する。それ以外の金券は端を切らずに保管する']},
+     {h:'支払い方法', tbl:[['支払い方法','やり方'],['現金','お客様に現金投入口へ入れてもらう'],['カード','カード専用の決済機で決済してもらう'],['QRコード','こちらで読み取るか、読み取り機でお客様に読み取ってもらう'],['交通系・QUICPay・iDなど','「その他」から選ぶ。お客様が迷っていたら声をかける']]},
+     {h:'こんなとき', ul:['個別会計を希望されたら：伝票を読み込んだあと「個別会計」ボタンで切り替え、注文内容を聞いて商品をタッチして会計する','伝票をなくされたら：レジの「未収一覧」から卓番を選ぶか、案内パネルで番号札（伝票）を再発行して会計する。どちらでも、注文内容に間違いがないか必ずお客様に確認する','領収書をお願いされたら：領収書発行ボタンを押して領収書を発行する。このときレシートは絶対に渡してはいけない。領収書を渡したお客様のレシートは保存しておく','提供が遅れたなど、ご迷惑をかけたお客様には：おわびをし、時間帯責任者に伝えて一緒に対応してもらうか、レジを代わってもらう']}],
+   ask:'分からないことや不明なものがあったら、自分で解決しようとせず「少々お待ちください」と伝えて、時間帯責任者に確認する。',
+   point:'ポイントカード、クーポン・金券、支払い方法の順に聞けば、聞き忘れがなくなる。',
+   ng:'グルメカード以外の金券でお釣りを出してしまう。伝票を再発行したときに、注文内容の確認を忘れる。',
+   rel:['k5','o1'],
+   qs:[
+     {t:'お客様が金券で支払う。お釣りについて正しいのは？', c:['グルメカードもJCBの金券も、お釣りが出る','グルメカードはお釣りが出て、JCBなどほかの金券は出ない','どの金券も、お釣りは出ない'], a:1, why:'お釣りが出るのはグルメカードだけ。ほかの金券でお釣りを出すと、お金が合わなくなる。'},
+     {t:'お客様に領収書をお願いされた。正しい対応は？', c:['領収書とレシートを両方渡す','領収書発行ボタンで領収書を発行し、レシートは渡さずに保存しておく','レシートを渡し、領収書はあとで送ると伝える'], a:1, why:'領収書を発行したときは、レシートは絶対に渡してはいけない。領収書を渡したお客様のレシートは保存しておく。'},
+     {t:'Tポイントカードを出された。どう読み取る？', c:['レジでバーコードをスキャンする','クレジット決済の端末で磁気を読み取る','カードの番号を手で入力する'], a:1, why:'Tポイントカードはバーコードがないので、クレジット決済の端末で磁気を読み取る。'}]},
+  {id:'k5', cat:'kihon', title:'お見送りと片付け',
+   sum:'お見送りのあとすぐに席をバッシング（片付け）し、次のお客様を迎えられる状態に戻す。下げた食器は、洗い場で種類ごとに分ける。',
+   kw:'お見送り ありがとうございます 片付け バッシング テーブル 拭く 調味料 ペーパータオル メニュー 忘れ物 洗い場 食器 お皿 食べ残し 飲み残し シルバー 消毒液 カトラリー コーヒーカップ 漂白剤 洗剤 お願いします',
+   steps:['会計が終わったら「ありがとうございます。またお越しくださいませ」とお見送りする（お帰りに手助けが必要なお客様には手伝う）','お客様が帰った席を、すぐにバッシング（片付け）する','汚れや食べ残しがないよう、テーブルと椅子をしっかり拭く','テーブルの下に食べこぼしやゴミが落ちていないか確かめ、あればきれいにする','メニューをお客様が見やすいように並べ直す','卓上調味料やペーパータオルが汚れていないか、ちゃんと入っているかを確かめ、足りなければ補充する'],
+   secs:[
+     {h:'忘れ物があったら', ul:['すぐに追いつけるなら、お客様を追いかけてお渡しする','見つからないときや、時間がたっているときは、時間帯責任者に報告して保管してもらう']},
+     {h:'下げた食器（洗い場）', tbl:[['物','やること'],['お皿','お皿の種類ごとに分けて、丁寧に並べる'],['食べ残し','ゴミ箱に捨てる'],['飲み残し','専用の場所に、飲み残しだけを捨てる'],['シルバー（フォーク・スプーンなど）','消毒液の入った容器に入れる'],['カトラリーケース','同じ場所にまとめる'],['コーヒーカップ','漂白剤の入った容器に浸す'],['汚れが落ちにくい物（チーズがこびりついた物など）','洗剤の入った容器に浸す']]},
+     {p:'洗い場で洗っている人がいたら、「お願いします」と大きな声で伝える。'}],
+   ask:'忘れ物の持ち主が見つからないときや、時間がたっているときは、自分で保管せず時間帯責任者に報告する。',
+   point:'バッシングはお客様が帰ったらすぐに。テーブルの下、メニュー、調味料まで整えて、次のお客様を迎えられる状態にする。',
+   ng:'テーブルの下の食べこぼしや、調味料・ペーパータオルの不足を見落とす。シルバーやコーヒーカップを、決まった容器に入れずに置く。',
+   rel:['k4'],
+   qs:[
+     {t:'下げたコーヒーカップは、洗い場でどうする？', c:['そのまま流しに置く','漂白剤の入った容器に浸す','消毒液の入った容器に入れる'], a:1, why:'シルバーは消毒液、コーヒーカップは漂白剤、汚れが落ちにくい物は洗剤と、入れる容器が決まっている。'},
+     {t:'下げたシルバー（フォーク・スプーンなど）は、洗い場でどうする？', c:['漂白剤の入った容器に浸す','消毒液の入った容器に入れる','お皿と一緒に重ねて置く'], a:1, why:'シルバーは消毒液、コーヒーカップは漂白剤、汚れが落ちにくい物は洗剤の入った容器に入れる。'},
+     {t:'お客様の忘れ物に気づいたが、時間がたっていて追いつけない。どうする？', c:['自分のロッカーで預かっておく','時間帯責任者に報告して、保管してもらう','次に来店されるまで、席に置いておく'], a:1, why:'追いつけないときや時間がたっているときは、自分で保管せず、時間帯責任者に報告して保管してもらう。'}]},
+  {id:'b1', cat:'bamen', title:'お子様連れのお客様',
+   sum:'子ども用いすを使うか聞いて席に設置し、熱い料理はお子様から離して置く。',
+   kw:'お子様連れ 子ども 子ども用いす ソファー 取り皿 子ども用フォーク ヌードルカッター エプロン 熱い料理 ミルク 離乳食',
+   steps:['小さなお子様がいたら、子ども用いすを使うか聞く','案内された席のタイプ（ソファー席か、ソファーと椅子が半分ずつの席か）に合わせて、子ども用いすの要望を聞く','必要なら、子ども用いすを席まで持っていって設置する','最初の料理が出たタイミングで、取り皿と子ども用のフォークなどを出す','そのときに、ヌードルカッターと子ども用のエプロンが必要かも確認する'],
+   ask:'ミルク用のお湯や離乳食の温めを頼まれたら、できるかどうか責任者に確認する。',
+   point:'熱い料理は、お子様の手が届かない位置に置く。親御様に「こちらに置いてもよろしいですか？」と確認してから置く。',
+   ng:'熱い料理をお子様の前に置く。',
+   rel:['k1','k3'],
+   qs:[
+     {t:'お子様連れの席に熱い料理を出す。どこに置く？', c:['お子様の目の前','大人の前で、お子様の手が届かない位置','テーブルの真ん中'], a:1, why:'お子様が触ってやけどをしないように、手の届かない位置に置く。'},
+     {t:'お子様連れの席に、取り皿と子ども用のフォークを出すタイミングは？', c:['席にご案内したらすぐ','最初の料理が出たタイミング','お会計のとき'], a:1, why:'最初の料理が出たタイミングで、取り皿と子ども用のフォークなどを出す。そのときに、ヌードルカッターと子ども用のエプロンが必要かも確認する。'},
+     {t:'お子様のいる席に熱い料理を置くとき、置く前にすることは？', c:['お子様に「熱いよ」と声をかける','親御様に「こちらに置いてもよろしいですか？」と確認する','何も言わずに置く'], a:1, why:'熱い料理はお子様の手が届かない位置に置き、親御様に「こちらに置いてもよろしいですか？」と確認してから置く。'}]},
+  {id:'b2', cat:'bamen', title:'お年寄りのお客様',
+   sum:'困っていなければ機械で受付してもらう。やり方が分からない・足が悪そうなときは、一緒に受付をして入口に近い席へご案内する。',
+   kw:'お年寄り 高齢 扉 受付 機械 足が悪い 入口 近い席 希望の席 体調',
+   steps:['入口の重い扉を開けて、お出迎えする','特に問題がなければ、そのまま機械で受付してもらう','やり方が分からない、足が悪そうなときは、一緒に受付をする','できるだけ入口に近い席にご案内するか、希望の席を聞いてご案内する'],
+   ask:'体調が悪そうに見えたら、すぐに時間帯責任者を呼ぶ。',
+   point:'お帰りの際も扉を開けて、もう一度サポートする。',
+   ng:'早口で説明する。急かす。',
+   rel:['k1'],
+   qs:[
+     {t:'お年寄りのお客様をご案内するとき、よい席は？', c:['いちばん奥の静かな席','できるだけ入口に近い席か、お客様の希望の席','機械が案内した席なら、どこでもよい'], a:1, why:'移動の負担が少ない席か、お客様が希望する席にご案内する。'},
+     {t:'お年寄りのお客様が、受付の機械の使い方が分からないようだ。どうする？', c:['使い方を口で説明して、待つ','一緒に受付をする','ほかのお客様に手伝ってもらう'], a:1, why:'やり方が分からない、足が悪そうなときは、一緒に受付をする。特に問題がなければ、そのまま機械で受付してもらう。'},
+     {t:'お年寄りのお客様がお帰りになる。することは？', c:['レジでお見送りするだけ','扉を開けて、もう一度サポートする','先に席の片付けをする'], a:1, why:'入口の扉は重いので、お帰りの際も扉を開けて、もう一度サポートする。'}]},
+  {id:'b3', cat:'bamen', title:'アレルギーを聞かれたら',
+   sum:'食材を取り除けるか聞かれたら、まず「アレルギーに関するご質問ですか？」と確認する。答えがどちらでも自分で決めつけず、時間帯責任者に報告して対応してもらう。',
+   kw:'アレルギー 食材 取り除く 抜き 卓番 責任者 報告',
+   steps:['呼ばれたらお席に伺い、ご質問を聞く','「この食材は取り除けますか？」と聞かれたら、「アレルギーに関するご質問ですか？」と確認する','アレルギーだと言われたら、時間帯責任者に確認し、対応してもらう','アレルギーではないと言われたときも、「責任者に確認します」と伝えて、責任者に報告する','どちらの場合も、報告する前に「どの卓番の、どのお客様が、どの料理について、どんな質問をしたか」をそろえて、責任者にしっかり伝える'],
+   ask:'アレルギーでもそうでなくても、取り除けるかの質問は必ず責任者に報告して、対応してもらう。',
+   point:'曖昧なままで対応しない。自分で勝手に決めつけない。',
+   ng:'「アレルギーではない」と聞いて、自分で「取り除けます」と答えてしまう。',
+   rel:['k2'],
+   qs:[
+     {t:'お客様に「この食材は取り除けますか？」と聞かれ、「アレルギーに関するご質問ですか？」と確認すると「違います」と言われた。どうする？', c:['アレルギーではないので、自分で「取り除けます」と答える','「責任者に確認します」と伝えて、責任者に報告する','アレルギーではないので、キッチンに直接頼む'], a:1, why:'アレルギーでなくても、自分で勝手に決めつけない。卓番・お客様・料理・質問の内容をそろえて責任者に伝え、対応してもらう。'},
+     {t:'「この食材は取り除けますか？」と聞かれた。最初に確認することは？', c:['「アレルギーに関するご質問ですか？」','「お急ぎですか？」','「量はどうしますか？」'], a:0, why:'食材を取り除けるか聞かれたら、まず「アレルギーに関するご質問ですか？」と確認する。答えがどちらでも、時間帯責任者に報告して対応してもらう。'},
+     {t:'食材の質問を責任者に報告するとき、そろえて伝えることは？', c:['料理の名前だけ','どの卓番の、どのお客様が、どの料理について、どんな質問をしたか','お客様の名前と電話番号'], a:1, why:'報告する前に「どの卓番の、どのお客様が、どの料理について、どんな質問をしたか」をそろえて、責任者にしっかり伝える。'}]},
+  {id:'b4', cat:'bamen', title:'分からない質問をされたら',
+   sum:'推測で答えず、「確認してまいります」と伝えて聞きに行く。',
+   kw:'分からない 質問 確認してまいります 辛さ 量 作り方 推測',
+   steps:['質問を最後まで聞く','分かることだけ答える','分からないことは「確認してまいります」と伝える','責任者やキッチンに聞いて、正しい答えを伝える'],
+   ask:'量・辛さ・作り方について答えに迷ったら、すべて確認する。',
+   point:'聞きに行くのは失礼ではない。間違った答えのほうがクレームになる。',
+   ng:'「たぶん〜だと思います」と推測で答える。',
+   rel:['b3'],
+   qs:[
+     {t:'料理の辛さを聞かれたが、食べたことがない。どうする？', c:['「そんなに辛くないと思います」と答える','「確認してまいります」と伝えて、キッチンに聞く','「人によります」と答える'], a:1, why:'推測の答えが外れると、お客様の期待を裏切ってしまう。'},
+     {t:'料理の量について聞かれ、答えに迷った。どうする？', c:['「たぶん普通くらいです」と答える','「確認してまいります」と伝えて、責任者やキッチンに聞く','メニュー表の写真を見て判断してもらう'], a:1, why:'量・辛さ・作り方について答えに迷ったら、推測で答えず、すべて確認する。'},
+     {t:'分からない質問をされたときの考え方で、正しいのは？', c:['聞きに行くのは失礼なので、なんとか答える','聞きに行くのは失礼ではない。間違った答えのほうがクレームになる','分からないことは言わずに、話を変える'], a:1, why:'聞きに行くのは失礼ではない。推測で答えて間違えるほうが、クレームになる。'}]},
+  {id:'b5', cat:'bamen', title:'料理が遅いと言われたら',
+   sum:'まずおわびして「確認してまいります」と伝える。何番卓のお客様かを時間帯責任者に伝え、確認と対応をしてもらう。',
+   kw:'遅い 料理が来ない まだ来ない 待たせる おわび 確認してまいります 卓番 何番卓',
+   steps:['「お待たせして大変申し訳ございません。確認してまいります。」と伝える','時間帯責任者に、何番卓のお客様に言われたのかを伝える','時間帯責任者に確認してもらい、対応してもらう'],
+   ask:'料理の状況は、時間帯責任者に確認してもらい、対応してもらう。',
+   point:'責任者には「何番卓のお客様に言われたか」をはっきり伝える。',
+   ng:'確かめずに「もうすぐです」と答えてしまう。',
+   rel:['b6'],
+   qs:[
+     {t:'お客様に「料理がまだ来ない」と言われた。最初にお客様に伝えることは？', c:['「もうすぐです」と伝える','「お待たせして大変申し訳ございません。確認してまいります。」と伝える','「キッチンが混んでいます」と伝える'], a:1, why:'確かめずに答えず、まずおわびして確認することを伝える。そのあと何番卓のお客様かを時間帯責任者に伝え、確認と対応をしてもらう。'},
+     {t:'「料理が遅い」と言われたことを時間帯責任者に伝えるとき、必ず伝えることは？', c:['何番卓のお客様に言われたか','お客様の服装','自分が何時に料理を運んだか'], a:0, why:'責任者には「何番卓のお客様に言われたか」をはっきり伝え、確認と対応をしてもらう。'},
+     {t:'料理が遅いと言われたあと、料理の状況はどうやって確かめる？', c:['自分でキッチンに聞いて、お客様に時間を伝える','時間帯責任者に確認してもらい、対応してもらう','お客様にもう少し待ってもらい、何もしない'], a:1, why:'料理の状況は、時間帯責任者に確認してもらい、対応してもらう。'}]},
+  {id:'b6', cat:'bamen', title:'違う料理を出してしまったら',
+   sum:'まず「大変申し訳ございません。確認してまいります。」と伝え、時間帯責任者に報告する。キッチンにもすぐ伝えて対応してもらい、お客様への対応は責任者にお願いする。',
+   kw:'提供ミス 間違い 違う料理 卓番間違い 作り直し おさげ ポテト 謝罪 キッチン',
+   steps:['「大変申し訳ございません。確認してまいります。」と伝える','時間帯責任者に報告して、確認する','キッチンにも間違えたことを伝え、早急に対応してもらうようお願いして、おおよその時間を聞く','時間帯責任者にお客様への対応をお願いする'],
+   secs:[
+     {h:'卓番を間違えて持って行ってしまったとき', ol:['間違えて出した料理をおさげし、「申し訳ありませんでした」と一言添える','キッチンに報告し、すぐに新しく作り直してもらう（一度お客様の前に出した料理は、ほかのお客様に出してはいけない）','時間帯責任者に報告して原因を伝え、本来の卓のお客様に謝罪してもらう']},
+     {lab:'例', p:'1番卓のポテトを2番卓に出してしまった → 2番卓からポテトをおさげし、「申し訳ありませんでした」と一言添える → キッチンに報告して、すぐ作り直してもらう → 時間帯責任者に原因を伝え、1番卓に謝罪しに行ってもらう'}],
+   ask:'お客様への対応や謝罪は、時間帯責任者にお願いする。',
+   point:'一度お客様の前に出した料理は、ほかのお客様に出さない。必ず新しく作ってもらう。',
+   ng:'間違えて出した料理を下げて、そのまま本来の卓に持って行ってしまう。',
+   rel:['k3','b5'],
+   qs:[
+     {t:'1番卓のポテトを、間違えて2番卓に出してしまった。2番卓からおさげしたあと、正しい対応は？', c:['おさげしたポテトを、そのまま1番卓に持って行く','キッチンに報告して作り直してもらい、時間帯責任者にも報告する','キッチンに作り直しを頼み、責任者には伝えない'], a:1, why:'一度お客様の前に出した料理は、ほかのお客様に出してはいけない。時間帯責任者には原因を伝え、1番卓に謝罪しに行ってもらう。'},
+     {t:'違う料理を出してしまったとき、キッチンにお願いすることは？', c:['手が空いたときに作り直してもらう','間違えたことを伝えて早急に対応してもらい、おおよその時間を聞く','何も伝えずに、料理を下げておく'], a:1, why:'キッチンにも間違えたことを伝え、早急に対応してもらうようお願いして、おおよその時間を聞く。'},
+     {t:'違う料理を出してしまった。お客様への対応や謝罪は、だれにお願いする？', c:['時間帯責任者','キッチンの人','ほかの新人'], a:0, why:'まずおわびして確認することを伝えたら、お客様への対応や謝罪は時間帯責任者にお願いする。'}]},
+  {id:'c1', cat:'kitchen', title:'調理場の物の置き場所',
+   sum:'調理場の物は、店で決めた場所にしまう。',
+   kw:'置き場所 調理場 キッチン しまう 道具 決めた場所',
+   steps:['使った物は、店で決めた場所にしまう','置き場所を変えたいときは、自分で変えずに責任者に相談する'],
+   ask:'置き場所の変更はランチとディナーの両方に関わるので、責任者に相談する。',
+   point:'置き場所がそろっていれば、誰がシフトに入っても探す時間がなくなる。',
+   ng:'自分が使いやすい場所に置いたままにする。',
+   rel:['c2'],
+   qs:[
+     {t:'置き場所を変えたほうが便利だと思った。どうする？', c:['自分で変える','時間帯責任者に提案する','何もしない'], a:1, why:'一人で変えると、ほかの時間帯の人が物を探すことになる。'},
+     {t:'使い終わった調理場の物は、どうする？', c:['自分が使いやすい場所に置いておく','店で決めた場所にしまう','次の人のために出したままにする'], a:1, why:'調理場の物は、店で決めた場所にしまう。置き場所がそろっていれば、誰がシフトに入っても探す時間がなくなる。'}]},
+  {id:'c2', cat:'kitchen', title:'盛り付けの基本',
+   sum:'見本どおりに盛り付け、皿のふちをきれいにしてから出す。',
+   kw:'盛り付け 見本 写真 量 トッピング 付け合わせ 皿のふち 焦げ 異物 作り直す',
+   steps:['見本（写真）で、その料理の盛り付けを確認する','量とトッピングを見本どおりにそろえる','皿のふちに汚れがあれば、拭いてから出す','トッピングや付け合わせの載せ忘れがないか見る','焦げ、不足している食材、異物の混入、間違いがあった場合は、すぐに作り直す'],
+   ask:'盛り付ける量が分からないときは、見本か責任者に確認する。何か困ったことや問題が起きたら、責任者に報告する。',
+   point:'皿のふちをきれいにするだけで、見た目がぐっと良くなる。',
+   ng:'見本を見ずに、なんとなくで盛り付ける。',
+   rel:['k3','c1'],
+   qs:[
+     {t:'盛り付けの量が分からないとき、どうする？', c:['自分の感覚で盛る','見本で確かめ、分からなければ責任者に聞く','前に作った人のやり方をまねる'], a:1, why:'人によって量が変わると、お客様ごとに差が出てしまう。'},
+     {t:'料理に焦げや異物を見つけた。どうする？', c:['焦げた部分だけ取り除いて出す','すぐに作り直す','お客様に伝えてから出す'], a:1, why:'焦げ、不足している食材、異物の混入、間違いがあった場合は、すぐに作り直す。'},
+     {t:'皿のふちに汚れがついていた。どうする？', c:['そのまま出す','拭いてから出す','お客様に伝えてから出す'], a:1, why:'皿のふちに汚れがあれば、拭いてから出す。それだけで見た目がぐっと良くなる。'}]},
+  {id:'c3', cat:'kitchen', title:'手洗いと体調管理',
+   sum:'出勤したら身だしなみを整えて体調管理シートに記入し、手は70秒しっかり洗う。手洗いは1時間に1回必ず行う（キッチンもカスタマーも）。',
+   kw:'手洗い 70秒 1時間に1回 顔登録 アルコール 消毒 ペーパータオル 体調管理シート 体調 制服 ほこり取り ロッカー 身だしなみ 生もの 出勤',
+   steps:['出勤したら、制服に着替えて荷物をロッカーにしまう','ほこり取りで、制服を頭から足首までしっかりきれいにする','体調管理シートに体調を記入する。体調が悪ければ責任者に報告する','顔登録をして、手順どおりに70秒間しっかり手を洗う','ペーパータオルでしっかり拭き、アルコールを付けて消毒する'],
+   secs:[{h:'手を洗うタイミング', ul:['1時間に1回は必ず洗う（キッチンもカスタマーも）','手が汚れたとき','生ものを触ったあと']}],
+   ask:'体調が悪いときは、体調管理シートに記入して責任者に報告する。',
+   point:'手洗いは70秒。1時間に1回は必ず洗い、そのたびにペーパータオルで拭いてアルコールで消毒する。',
+   ng:'カスタマーだからと、1時間に1回の手洗いを飛ばしてしまう。',
+   rel:['o2'],
+   qs:[
+     {t:'手洗いについて正しいのはどれ？', c:['キッチンの人だけが、1時間に1回洗う','キッチンもカスタマーも、1時間に1回は必ず洗う','手が汚れて見えるときだけ洗う'], a:1, why:'手洗いは1時間に1回必ず行う。キッチンもカスタマーも同じ。手が汚れたときや、生ものを触ったあとにも洗う。'},
+     {t:'手洗いは、何秒間しっかり行う？', c:['15秒','30秒','70秒'], a:2, why:'顔登録をして、手順どおりに70秒間しっかり手を洗う。'},
+     {t:'出勤して制服に着替え、荷物をロッカーにしまった。次にすることは？', c:['すぐに売り場に出る','ほこり取りで制服をきれいにし、体調管理シートに体調を記入する','先に客席の準備をする'], a:1, why:'ほこり取りで制服を頭から足首まできれいにし、体調管理シートに体調を記入する。そのあと顔登録をして70秒の手洗い。'}]},
+  {id:'s1', cat:'shift', title:'開店前の準備（オープン）',
+   sum:'開店10分前までに、床・客席・レジ・ドリンクバーなどの準備を終わらせる。',
+   kw:'オープン 開店 開店前 10分前 床掃除 拭き上げ モーニングメニュー 卓上調味料 レジ 製氷機 ドリンクバー グラス 洗浄機 看板 旗',
+   steps:['床掃除をする','客席を拭き上げる','モーニングメニューを設置する','卓上調味料を確認して、設置する','レジを稼働する','製氷機とドリンクバーを起動する','グラスをすべて一度洗浄機にかけて、きれいにする','看板と旗を出す'],
+   ask:'機械が動かない、物が足りないなど、困ったことがあれば責任者に報告する。',
+   point:'グラスは開店前に、すべて一度洗浄機にかけてきれいにしておく。',
+   ng:'看板と旗を出し忘れる。',
+   rel:['s3'],
+   qs:[
+     {t:'開店前、グラスはどうする？', c:['棚にあるものをそのまま使う','すべて一度洗浄機にかけて、きれいにする','汚れて見えるものだけ洗う'], a:1, why:'開店前に、グラスはすべて一度洗浄機にかけてきれいにしておく。'},
+     {t:'オープンの準備は、いつまでに終わらせる？', c:['開店時間ちょうど','開店10分前まで','開店30分後まで'], a:1, why:'開店10分前までに、床・客席・レジ・ドリンクバーなどの準備を終わらせる。'},
+     {t:'開店前の準備で、客席に設置するメニューは？', c:['ランチメニュー','モーニングメニュー','ディナーメニュー'], a:1, why:'開店前の準備で、モーニングメニューを設置する。'}]},
+  {id:'s2', cat:'shift', title:'ランチからディナーへの引き継ぎ',
+   sum:'ディナーで使う物を準備し、足りない物は引き継ぎボードと口頭の両方で伝える。',
+   kw:'引き継ぎ ランチ ディナー 仕込み 食器 引き継ぎボード 口頭 ひとこと',
+   steps:['ディナーでよく使う食材を多めに仕込む','ディナー用の食器を決まった場所にそろえる','足りない物や注意点を、引き継ぎボードに書く','ディナー担当に、口頭でもひとこと伝える'],
+   ask:'食材が足りなくなりそうなときは、責任者に相談する。',
+   point:'引き継ぎボードとひとことをセットにすると、伝え漏れがなくなる。',
+   ng:'引き継ぎボードに書くだけで、何も言わずに上がる。',
+   rel:['s3'],
+   qs:[
+     {t:'引き継ぎの伝え漏れを防ぐ方法は？', c:['引き継ぎボードに書くだけ','口頭だけで伝える','引き継ぎボードに書き、口頭でもひとこと伝える'], a:2, why:'ボードに書いたことは残り、口頭は確実に届く。両方そろえると漏れがない。'},
+     {t:'食材が足りなくなりそうだと気づいた。どうする？', c:['気にせずそのまま上がる','責任者に相談する','次の日に伝える'], a:1, why:'食材が足りなくなりそうなときは、責任者に相談する。足りない物は引き継ぎボードにも書いておく。'},
+     {t:'ランチからディナーへの引き継ぎで準備しておくことは？', c:['ディナーでよく使う食材を多めに仕込み、ディナー用の食器をそろえる','翌日のモーニングの食材を準備する','看板と旗をしまう'], a:0, why:'ディナーでよく使う食材を多めに仕込み、ディナー用の食器を決まった場所にそろえる。'}]},
+  {id:'s3', cat:'shift', title:'閉店作業（ラスト）',
+   sum:'片付けと清掃のあと、モーニングの準備とレジの締めまで終わらせる。ガスを閉めて機器の電源を落とし、きれいな状態にして退勤する。',
+   kw:'閉店 ラスト 清掃 食器 消耗品 引き継ぎボード モーニング 食材 レジ締め レジの締め 料理提供レポート 金券 領収書 フードデリバリー ガス 電源 退勤',
+   steps:['客席と調理場を清掃する','オープン用の食器を洗い、決まった場所にそろえる','メニューをオープン用に戻し、消耗品を補充する','翌日のオープン担当への引き継ぎを、引き継ぎボードに書く','モーニングで使う食材の補充と準備をする','レジの締めを行い、その日の料理提供レポートなども出してまとめる','金券や領収書、フードデリバリーなども、決まった場所にしまう','ガスを閉めて、機器の電源を落とす','きれいな状態にして退勤する'],
+   ask:'冷蔵庫の温度など、機器の不具合に気づいたら必ず責任者に報告する。',
+   point:'「明日のオープン担当が困らないか」を考えて片付ける。',
+   ng:'消耗品の補充を忘れる。',
+   rel:['s1','s2'],
+   qs:[
+     {t:'閉店作業で、翌日のために必ずやることは？', c:['オープン用の食器をそろえ、消耗品を補充する','売上を計算する','照明をつけたままにする'], a:0, why:'次の時間帯が困らない状態にして終えるのが、ラストの役目。'},
+     {t:'閉店作業で、退勤する前に必ずすることは？', c:['ガスを閉めて、機器の電源を落とす','看板と旗を出す','製氷機とドリンクバーを起動する'], a:0, why:'ガスを閉めて機器の電源を落とし、きれいな状態にして退勤する。看板と旗、製氷機とドリンクバーはオープンの作業。'},
+     {t:'閉店作業で、金券や領収書はどうする？', c:['レジの中に入れたままにする','決まった場所にしまう','引き継ぎボードに貼っておく'], a:1, why:'金券や領収書、フードデリバリーなども、決まった場所にしまう。'}]},
+  {id:'o1', cat:'other', title:'フードデリバリー・テイクアウトの対応',
+   sum:'注文が入ったら時間を確認して、フード（キッチン）に伝える。テイクアウトは指定時間の10分前から作るよう声をかけ、ふた・テープ・シールをして袋に詰める。',
+   kw:'フードデリバリー デリバリー テイクアウト 持ち帰り 容器 ふた テープ シール 袋 ピザ箱 ラップ フォーク スプーン 食べ方リーフレット おしぼり 受取番号 名前 伝票 帳票 10分前',
+   steps:['フードデリバリーやテイクアウトの注文が入ったら、時間を確認してフード（キッチン）に伝える','作り始めるタイミングを声かけする（下の「作り始めるタイミング」）','料理はテイクアウト容器で出てくるので、合うふたを閉めてテープで止める','対応する商品のシールを貼り、袋に詰める（温かい料理と冷たい料理は一緒にしない）','ピザはピザ箱に入れ、その上からラップを巻いて、ピザ用の袋に入れる','テイクアウト用のフォークとスプーン、食べ方リーフレット、おしぼりを一緒に入れる','渡す相手に合わせて確認してから渡す（下の「お渡しのしかた」）'],
+   secs:[
+     {h:'作り始めるタイミング', tbl:[['種類','作り始め'],['フードデリバリー','基本的にすぐ取りに来るので、すぐに作ってよい'],['テイクアウト','時間指定が多いので、指定時間の10分前から作るように声をかける']]},
+     {h:'お渡しのしかた', tbl:[['渡す相手','確認すること','伝える言葉','伝票'],['フードデリバリーの人','受取番号を聞き、注文内容をしっかり確認して、間違いがないように渡す','「よろしくお願いします」','専用の帳票に貼り付ける'],['テイクアウトのお客様','名前を確認し、注文内容もいっしょに確認する','「ありがとうございます。またお越しくださいませ」','個人情報があるので捨てる']]}],
+   ask:'分からないことや困ったことがあれば、責任者に報告する。',
+   point:'温かい料理と冷たい料理は、同じ袋に入れない。',
+   ng:'フォークやスプーン、食べ方リーフレット、おしぼりを入れ忘れる。',
+   rel:['k4','s3'],
+   qs:[
+     {t:'受け取りの時間が指定されたテイクアウトの注文が入った。いつから作るように声をかける？', c:['注文が入ったら、すぐに作るように声をかける','指定時間の10分前から作るように声をかける','お客様が来てから作るように声をかける'], a:1, why:'テイクアウトは時間指定が多いので、指定時間の10分前から作り始める。フードデリバリーは基本的にすぐ取りに来るので、すぐに作ってよい。'},
+     {t:'フードデリバリーの人に商品を渡すとき、確認することは？', c:['受取番号を聞き、注文内容をしっかり確認する','名前と電話番号を聞く','何も確認せずに渡す'], a:0, why:'フードデリバリーの人には受取番号を聞き、注文内容をしっかり確認して、間違いがないように渡す。「よろしくお願いします」と伝える。'},
+     {t:'テイクアウトのお客様の伝票は、渡したあとどうする？', c:['専用の帳票に貼り付ける','個人情報があるので捨てる','お客様にお渡しする'], a:1, why:'テイクアウトの伝票は個人情報があるので捨てる。フードデリバリーの伝票は、専用の帳票に貼り付ける。'}]},
+  {id:'o2', cat:'other', title:'イレギュラー対応',
+   sum:'機器の不調・やけど・嘔吐・災害のときは、まず安全を確保し、時間帯責任者に報告して対応や指示をもらう。',
+   kw:'イレギュラー 機器 不調 故障 メンテナンス やけど 火傷 冷やす 嘔吐 吐いた 地震 災害 机の下 店長 安全',
+   steps:[],
+   secs:[{h:'場面ごとの対応', tbl:[['場面','すること'],['機器が不調','時間帯責任者に報告し、メンテナンス申請をしてもらう'],['やけどをした・お客様にさせてしまった','すぐに冷やす。お客様には謝罪し、厨房に案内して水道で冷やす。そのあと時間帯責任者に伝え、対応してもらう'],['お客様が嘔吐した','ほかのお客様を避難させ、時間帯責任者に報告する。その後の対応と指示をお願いする'],['地震などの災害','お客様に机の下に隠れるよう指示し、安全確保を優先する。そのあと時間帯責任者の指示をもらう。責任者がいないときは店長に報告し、連絡を取る']]}],
+   ask:'どの場面でも、時間帯責任者に報告して対応や指示をもらう。',
+   point:'まず安全。やけどはすぐに冷やし、災害ではお客様に机の下に隠れるよう指示する。',
+   ng:'機器の不調や嘔吐を、責任者に報告せずに自分だけで何とかしようとする。',
+   rel:['c3'],
+   qs:[
+     {t:'お客様にやけどをさせてしまった。まずすることは？', c:['時間帯責任者を探しに行く','謝罪し、厨房に案内して水道ですぐに冷やす','おしぼりを渡して、席で待ってもらう'], a:1, why:'やけどはすぐに冷やすことが大事。冷やしたあと、時間帯責任者に伝えて対応してもらう。'},
+     {t:'営業中に地震が起きた。まずお客様にすることは？', c:['すぐに外へ出るよう伝える','机の下に隠れるよう指示し、安全確保を優先する','会計を急いでもらう'], a:1, why:'災害のときは、お客様に机の下に隠れるよう指示し、安全確保を優先する。そのあと時間帯責任者の指示をもらう（いないときは店長に報告し、連絡を取る）。'},
+     {t:'お客様が嘔吐しているのを見つけた。まずすることは？', c:['すぐに一人で片付ける','ほかのお客様を避難させ、時間帯責任者に報告する','そのままにして様子を見る'], a:1, why:'ほかのお客様を避難させ、時間帯責任者に報告して、その後の対応と指示をお願いする。'},
+     {t:'店の機器が不調になった。どうする？', c:['自分で分解して直す','時間帯責任者に報告し、メンテナンス申請をしてもらう','使えないまま、だれにも言わない'], a:1, why:'機器が不調のときは、時間帯責任者に報告し、メンテナンス申請をしてもらう。'}]}
+];
+const HOT = ['お子様連れ', 'アレルギー', 'お会計', '領収書', 'テイクアウト', 'やけど', '閉店', '手洗い'];
+// 取り込みコードの並び順。項目を足すときは最後に足す（前に作ったコードを読めるようにするため）
+const ORDER = ['k1','k2','k3','k4','k5','b1','b2','b3','b4','b5','b6','c1','c2','c3','s1','s2','s3','o1','o2'];
+// 編集前のマニュアル。教える側が編集したあとも、「編集前に戻す」ときに使う
+const BASE_ITEMS = JSON.parse(JSON.stringify(ITEMS));
+const BASE_ORDER = ORDER.slice();
+
+// ===== 2. 記録の保存（このスマホのブラウザに保存する） =====
+const KEY = 'shinjin-navi-v2';
+const EMPTY = () => ({v:2, me:'', users:[], rec:{}});
+const SAMPLE = () => ({
+  v:2, me:'',
+  users:[
+    {id:'u1', name:'さくら', role:'new', since:'2026-11-20', demo:true},
+    {id:'u2', name:'はると', role:'new', since:'2026-10-28', demo:true},
+    {id:'u9', name:'時間帯責任者', role:'lead', since:'', demo:true, pw:{s:'demo', h:'27a25d1f761d6f3bd2520b29937ae1e694c5ed72046b53c2e349ac0b9093f0ca'}}
+  ],
+  rec:{
+    u1:{done:{k1:'2026-11-22', k2:'2026-11-26', k3:'2026-11-29', b1:'2026-12-02'}, quiz:{k1:1, k2:1, k3:1, b3:0}, tests:[], ch:{kihon:[{d:'2026-12-03', s:7, t:10, p:false}]}},
+    u2:{done:{k1:'2026-10-30', k2:'2026-11-02', k3:'2026-11-05', k4:'2026-11-08', k5:'2026-11-08', b1:'2026-11-12', b2:'2026-11-15', b4:'2026-11-20', c2:'2026-11-24', c3:'2026-11-24', s1:'2026-11-29'},
+        quiz:{k1:1, k2:1, k3:1, k4:1, b1:1, b2:1, b3:0, b4:1, b5:0, c2:1}, tests:[{d:'2026-12-01', s:14, t:19, p:false}],
+        ch:{kihon:[{d:'2026-11-28', s:9, t:10, p:true}], bamen:[{d:'2026-12-02', s:7, t:10, p:false}], kitchen:[{d:'2026-12-03', s:8, t:8, p:true}]}}
+  }
+});
+const load = () => {
+  try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 2 && Array.isArray(o.users)) return o; } catch (e) {}
+  return EMPTY();
+};
+let S = EMPTY();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+// 教える側のパスワード。サーバーがないので、SHA-256 でハッシュにしてこのスマホに保存する
+// （パスワードそのものは保存しない。新人が勝手に教える側の画面を開けないようにする、簡単な鍵）
+const sha256 = str => {
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const by = new TextEncoder().encode(str), n = by.length, nb = (n + 72) >> 6, w = new Uint32Array(nb * 16), W = new Uint32Array(64);
+  for (let i = 0; i < n; i++) w[i >> 2] |= by[i] << (24 - (i & 3) * 8);
+  w[n >> 2] |= 0x80 << (24 - (n & 3) * 8);
+  w[nb * 16 - 1] = n * 8; w[nb * 16 - 2] = Math.floor(n / 0x20000000);
+  const r = (x, k) => (x >>> k) | (x << (32 - k));
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  for (let b = 0; b < nb; b++) {
+    for (let t = 0; t < 64; t++) W[t] = t < 16 ? w[b * 16 + t] : (W[t - 16] + (r(W[t - 15], 7) ^ r(W[t - 15], 18) ^ (W[t - 15] >>> 3)) + W[t - 7] + (r(W[t - 2], 17) ^ r(W[t - 2], 19) ^ (W[t - 2] >>> 10))) | 0;
+    let [a, c1, c2, d, e, f, g, h] = H;
+    for (let t = 0; t < 64; t++) {
+      const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + W[t]) | 0, t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & c1) ^ (a & c2) ^ (c1 & c2))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c2; c2 = c1; c1 = a; a = (t1 + t2) | 0;
+    }
+    H = [H[0] + a, H[1] + c1, H[2] + c2, H[3] + d, H[4] + e, H[5] + f, H[6] + g, H[7] + h].map(x => x | 0);
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+};
+const salt = () => { try { return Array.from(crypto.getRandomValues(new Uint8Array(8)), x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { return Math.random().toString(16).slice(2, 18); } };
+const mkPw = pass => { const s = salt(); return {s, h:sha256(s + '|' + pass)}; };
+const pwOk = (u, pass) => !!(u && u.pw) && sha256(u.pw.s + '|' + pass) === u.pw.h;
+const PW_MIN = 4;
+
+// ===== 3. 小さな道具 =====
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const md = s => s ? Number(s.slice(5, 7)) + '/' + Number(s.slice(8, 10)) : '—';
+const hm = ms => { if (!ms) return '—'; const d = new Date(ms); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+const byId = id => ITEMS.find(i => i.id === id);
+const catOf = id => CATS.find(c => c.id === id);
+const me = () => S.users.find(u => u.id === S.me);
+const recOf = uid => { const r = S.rec[uid] || (S.rec[uid] = {done:{}, quiz:{}, tests:[], ch:{}}); if (!r.tests) r.tests = []; if (!r.ch) r.ch = {}; if (!r.quiz) r.quiz = {}; if (!r.done) r.done = {}; return r; };
+const inCat = cid => ITEMS.filter(i => i.cat === cid);
+const doneCount = (uid, cid) => ITEMS.filter(i => (!cid || i.cat === cid) && recOf(uid).done[i.id]).length;
+const need = t => Math.ceil(t * PASS);
+const QI = () => ITEMS.filter(i => i.qs.length);   // テスト問題がある項目（全体チェックテストに使う）
+const passN = () => need(QI().length);
+const pool = cid => inCat(cid).reduce((n, i) => n + i.qs.length, 0);
+const chLen = cid => Math.min(pool(cid), CH_MAX);
+const lastTest = r => r.tests[r.tests.length - 1];
+const lastCh = (r, cid) => (r.ch[cid] || []).slice(-1)[0];
+const chPassed = r => CATS.filter(c => (r.ch[c.id] || []).some(t => t.p)).length;
+const testLabel = t => t ? `${t.s}/${t.t}問 ${t.p ? '合格' : '不合格'}（${md(t.d)}）` : 'まだ受けていません';
+let tt;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400); };
+// 文中の [[b1]] を項目へのリンクにする。「〜：」で始まる行は見出し部分を太字にする
+const rich = s => esc(s).replace(/\[\[(\w+)\]\]/g, (m, id) => { const t = byId(id); return t ? `<a href="#item-${id}">${esc(t.title)}</a>` : ''; });
+const labeled = s => { const h = rich(s), m = h.match(/^([^：<]{1,26})：/); return m ? `<b>${m[1]}</b>：${h.slice(m[0].length)}` : h; };
+const plain = s => String(s || '').replace(/\[\[(\w+)\]\]/g, (m, id) => (byId(id) || {}).title || '');
+
+// ===== 4. 検索（ひらがな・カタカナ、全角・半角の違いを吸収する） =====
+const kana = s => s.replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+const norm = s => kana(String(s).normalize('NFKC').toLowerCase());
+const SYN = {'子ども':'お子様', '子供':'お子様', '高齢者':'お年寄り', 'レジ':'会計', '掃除':'清掃', 'ミス':'間違', '持ち帰り':'テイクアウト', '火傷':'やけど', '吐いた':'嘔吐', '地震':'災害', 'デリバリー':'デリバリー'};
+const SYN_N = Object.fromEntries(Object.entries(SYN).map(([k, v]) => [norm(k), norm(v)]));
+const secText = i => (i.secs || []).map(s => [s.h, s.lab, s.p, ...(s.ul || []), ...(s.ol || []), ...(s.tbl || []).flat()].filter(Boolean).join(' ')).join(' ');
+let IDX = [];
+const buildIdx = () => { IDX = ITEMS.map(i => ({i, f:[[norm(i.title), 10], [norm(i.kw), 8], [norm(i.sum), 5], [norm(i.ask + i.point + i.ng), 3], [norm(plain(i.steps.join(' ') + ' ' + secText(i) + ' ' + i.qs.map(q => q.t).join(' '))), 2]]})); };
+buildIdx();
+const search = q => {
+  const toks = norm(q).split(/\s+/).filter(Boolean);
+  if (!toks.length) return [];
+  return IDX.map(({i, f}) => {
+    let score = 0;
+    for (const t of toks) {
+      const alts = SYN_N[t] ? [t, SYN_N[t]] : [t];
+      let s = 0;
+      for (const [txt, w] of f) if (alts.some(a => txt.includes(a))) s += w;
+      if (!s) return null;
+      score += s;
+    }
+    return {i, score};
+  }).filter(Boolean).sort((a, b) => b.score - a.score).map(x => x.i);
+};
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const hl = (text, q) => {
+  const h = esc(text), toks = (q || '').trim().split(/\s+/).filter(Boolean).map(t => reEsc(esc(t)));
+  return toks.length ? h.replace(new RegExp(toks.join('|'), 'g'), m => '<mark>' + m + '</mark>') : h;
+};
+
+// ===== 5. 記録の受け渡し =====
+// 進み具合を「リンク」にして送る。リンクをタップすると、受け取った側のアプリが開いて取り込める。
+// リンクの # のあとに使えるのは英数字とハイフンだけなので、記録を base32（a〜z と 2〜7）で書く
+const B32 = 'abcdefghijklmnopqrstuvwxyz234567';
+const b32e = bytes => { let out = '', bits = 0, val = 0; for (const x of bytes) { val = ((val << 8) | x) & 0xffff; bits += 8; while (bits >= 5) { out += B32[(val >>> (bits - 5)) & 31]; bits -= 5; } } if (bits > 0) out += B32[(val << (5 - bits)) & 31]; return out; };
+const b32d = s => { const out = []; let bits = 0, val = 0; for (const ch of s) { const x = B32.indexOf(ch); if (x < 0) throw new Error('bad'); val = ((val << 5) | x) & 0xffff; bits += 5; if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; } } return new Uint8Array(out); };
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const D0 = Date.UTC(2025, 0, 1);
+const toN = s => ISO.test(s || '') ? Math.round((Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10))) - D0) / 864e5) : 0;
+const fromN = n => { const d = new Date(D0 + n * 864e5); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); };
+const okN = n => Number.isInteger(n) && n > 0 && n < 20000;
+const okS = (s, t) => Number.isInteger(s) && Number.isInteger(t) && t > 0 && t <= 200 && s >= 0 && s <= t;
+const pack = u => {
+  const r = recOf(u.id);
+  return {n:u.name, s:toN(u.since), d:ORDER.map(id => toN(r.done[id])), q:ORDER.map(id => r.quiz[id] === 1 ? '1' : r.quiz[id] === 0 ? '0' : '-').join(''),
+    t:r.tests.slice(-3).map(t => [toN(t.d), t.s, t.t]), c:Object.fromEntries(CATS.filter(c => lastCh(r, c.id)).map(c => { const l = lastCh(r, c.id); return [c.id, [toN(l.d), l.s, l.t]]; }))};
+};
+const codeOf = u => 'sn3-' + b32e(new TextEncoder().encode(JSON.stringify(pack(u))));
+const unpack3 = code => {
+  let o;
+  try { o = JSON.parse(new TextDecoder().decode(b32d(String(code).toLowerCase()))); } catch (e) { return null; }
+  if (!o || typeof o.n !== 'string' || !o.n.trim()) return null;
+  const done = {}, quiz = {}, tests = [], ch = {};
+  ORDER.forEach((id, k) => {
+    if (!byId(id)) return;
+    const n = Array.isArray(o.d) ? o.d[k] : 0, q = typeof o.q === 'string' ? o.q[k] : '';
+    if (okN(n)) done[id] = fromN(n);
+    if (q === '1' || q === '0') quiz[id] = Number(q);
+  });
+  if (Array.isArray(o.t)) for (const t of o.t.slice(-3)) if (Array.isArray(t) && okN(t[0]) && okS(t[1], t[2])) tests.push({d:fromN(t[0]), s:t[1], t:t[2], p:t[1] >= need(t[2])});
+  if (o.c && typeof o.c === 'object') for (const c of CATS) { const t = o.c[c.id]; if (Array.isArray(t) && okN(t[0]) && okS(t[1], t[2])) ch[c.id] = [{d:fromN(t[0]), s:t[1], t:t[2], p:t[1] >= need(t[2])}]; }
+  return {name:o.n.trim().slice(0, 12), since:okN(o.s) ? fromN(o.s) : '', rec:{done, quiz, tests, ch}};
+};
+// 前の版（SN2.〜）のコードも読めるようにしておく
+const b64d = s => { let t = s.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; const bin = atob(t); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); };
+const unpack2 = code => {
+  let o;
+  try { o = JSON.parse(b64d(code)); } catch (e) { return null; }
+  if (!o || typeof o.n !== 'string' || !o.n.trim()) return null;
+  const done = {}, quiz = {}, tests = [];
+  for (const i of ITEMS) {
+    if (o.d && ISO.test(o.d[i.id])) done[i.id] = o.d[i.id];
+    if (o.q && (o.q[i.id] === 0 || o.q[i.id] === 1)) quiz[i.id] = o.q[i.id];
+  }
+  if (Array.isArray(o.t)) for (const t of o.t.slice(-3)) if (t && ISO.test(t.d) && okS(t.s, t.t)) tests.push({d:t.d, s:t.s, t:t.t, p:t.s >= need(t.t)});
+  return {name:o.n.trim().slice(0, 12), since:ISO.test(o.s) ? o.s : '', rec:{done, quiz, tests, ch:{}}};
+};
+const readText = text => {
+  const m3 = String(text).match(/sn3-([a-z2-7]+)/i);
+  if (m3) return unpack3(m3[1]);
+  const m2 = String(text).match(/SN2\.([A-Za-z0-9_-]+)/);
+  return m2 ? unpack2(m2[1]) : undefined;
+};
+const applyImport = (p, asMe) => {
+  let u = S.users.find(x => x.role === 'new' && !x.cloud && x.name === p.name);
+  if (!u) { u = {id:'u' + Date.now().toString(36), name:p.name, role:'new', since:p.since || today()}; S.users.push(u); if (!asMe) u.imp = true; }
+  S.rec[u.id] = p.rec;
+  if (asMe) { delete u.imp; S.me = u.id; }
+  save();
+  return u;
+};
+const exportText = u => {
+  const r = recOf(u.id), t = lastTest(r);
+  return `【新人ナビ ${STORE}】${u.name}\n覚えた項目 ${doneCount(u.id)}/${ITEMS.length}・全体チェックテスト ${t ? t.s + '/' + t.t + '問 ' + (t.p ? '合格' : '不合格') : '未受験'}・章ごとのテスト 合格 ${chPassed(r)}/${CATS.length}章\n▼タップすると、教える側のアプリに取り込めます\n${APP}#${codeOf(u)}`;
+};
+const appText = () => `【新人ナビ ${STORE}】新人研修のアプリです。リンクをタップすると、自分のスマホで開けます。\n${APP}`;
+
+// ===== 5-2. クラウド保存（Firebase） =====
+// GitHub Pages 版で、同じ場所に firebase-config.js（Firebase の設定）を置いたときだけ使う。
+// ・新人のスマホ：匿名ログイン（メールアドレスなどは登録しない）で、自分の記録を Cloud Firestore の members に書きこむ
+// ・教える側のスマホ：Firebase に登録したメールアドレスとパスワードでログインして、全員の記録を読む
+// ・だれが読み書きできるかは、Firestore のセキュリティルールで決める（新人は自分の記録だけ書ける。全員の記録を読めるのは教える側だけ）
+// ・記録はまずこのスマホに保存し、送れなかったときは、次に開いたときやネットにつながったときに送り直す
+const FB_SDK = 'https://www.gstatic.com/firebasejs/13.1.0/';
+const CL = {cfg:null, cfgMsg:'', sdk:null, apps:{}, push:null, again:false, timer:0, err:'', lead:'', mail:'', typed:'', leadErr:'', busy:false, at:0};
+// firebase-config.js を読みこむ。Firebase の画面に出る「const firebaseConfig = { … };」をそのまま貼り付けたファイル
+const loadCfg = () => new Promise(done => {
+  const name = 'firebase-config.js', s = document.createElement('script');
+  let bad = false, over = false;
+  const onErr = e => { if (String(e.filename || '').includes(name)) bad = true; };
+  const fin = how => {
+    window.removeEventListener('error', onErr);
+    let c = null;
+    try { c = typeof firebaseConfig === 'undefined' ? null : firebaseConfig; } catch (e) {}
+    if (c && typeof c === 'object' && c.apiKey && c.projectId && c.appId) CL.cfg = c;
+    CL.cfgMsg = CL.cfg ? '' : bad ? 'syntax' : how;
+    if (!over) { over = true; done(); } else if (CL.cfg) { sync(); render(true); }
+  };
+  window.addEventListener('error', onErr);
+  s.onload = () => fin('bad');
+  s.onerror = () => fin('none');
+  s.src = name + '?t=' + Date.now();
+  document.head.appendChild(s);
+  setTimeout(() => { if (!over) { over = true; CL.cfgMsg = 'slow'; done(); } }, 4000);
+});
+// Firebase の部品は、使うときに初めて読みこむ（クラウドを使わない人には読みこませない）
+const sdk = () => CL.sdk || (CL.sdk = Promise.all(['app', 'auth', 'firestore'].map(n => import(FB_SDK + 'firebase-' + n + '.js')))
+  .then(([app, auth, fs]) => ({app, auth, fs}))
+  .catch(() => { CL.sdk = null; const e = new Error('sdk'); e.code = 'sdk'; throw e; }));
+// 新人用（匿名）と教える側用で、Firebase のアプリを分ける。1台で両方を使っても、ログインがまざらない
+const fbApp = kind => CL.apps[kind] || (CL.apps[kind] = (async () => {
+  const m = await sdk(), name = 'shinjin-navi-' + kind;
+  const app = m.app.getApps().find(a => a.name === name) || m.app.initializeApp(CL.cfg, name);
+  const auth = m.auth.getAuth(app);
+  if (auth.authStateReady) await auth.authStateReady();   // 前にログインしていたかを読み終わるまで待つ
+  else await new Promise(r => { const off = m.auth.onAuthStateChanged(auth, () => { r(); setTimeout(() => off()); }); });
+  return {m, auth, db:m.fs.getFirestore(app)};
+})().catch(e => { delete CL.apps[kind]; throw e; }));
+const cloudMsg = (e, lead) => {
+  const c = String((e && e.code) || '');
+  if (c === 'sdk' || /network|unavailable|deadline/.test(c)) return lead ? 'インターネットにつながらないため、クラウドの記録を読みこめません。' : 'インターネットにつながらないため、まだ送れていません。電波のよい所でアプリを開くと、自動で送ります。';
+  if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return 'メールアドレスかパスワードが違います。';
+  if (c === 'auth/invalid-email') return 'メールアドレスの形が正しくありません。';
+  if (c === 'auth/too-many-requests') return '何度も間違えたため、しばらくログインできません。時間をおいて試してください。';
+  if (/operation-not-allowed|admin-restricted/.test(c)) return lead ? 'Firebase で「メール/パスワード」のログインが有効になっていません。' : 'Firebase で「匿名」のログインが有効になっていません。';
+  if (c === 'permission-denied') return lead ? 'このアカウントでは、みんなの記録を読めません。Firestore のルールに書いたメールアドレスと同じか確かめてください。' : 'Firestore のルールで、記録の保存が止められています。ルールを確かめてください。';
+  if (/api-key|invalid-app|^app\//.test(c)) return 'firebase-config.js の設定が正しくありません。';
+  if (c === 'not-found' || c === 'failed-precondition') return 'Firestore のデータベースが見つかりません。Firebase で作ったか確かめてください。';
+  return 'クラウドとのやりとりがうまくいきませんでした（' + (c || 'エラー') + '）。';
+};
+// --- 新人のスマホ：自分の記録を送る ---
+const isReal = u => !!u && u.role === 'new' && !u.imp && !u.demo;   // デモのサンプルと、取りこんだ記録は送らない
+const unsent = () => S.users.filter(u => isReal(u) && (!u.sent || u.sent.code !== codeOf(u)));
+const sync = () => { if (!CL.cfg) return; clearTimeout(CL.timer); CL.timer = setTimeout(pushNow, 600); };
+const pushNow = async () => {
+  if (!CL.cfg) return;
+  if (CL.push) { CL.again = true; return; }
+  const list = unsent();
+  if (!list.length) return;
+  CL.push = (async () => {
+    try {
+      const A = await fbApp('new'), f = A.m.fs;
+      if (!A.auth.currentUser) await A.m.auth.signInAnonymously(A.auth);
+      const uid = A.auth.currentUser.uid;
+      for (const u of list) {
+        // 記録の名前は「ログインID-利用者ID」。ルールで、自分のログインIDで始まる記録しか作れないようにしている
+        const code = codeOf(u), id = u.sent && String(u.sent.id).startsWith(uid + '-') ? u.sent.id : uid + '-' + u.id;
+        await f.setDoc(f.doc(A.db, 'members', id), {owner:uid, name:u.name, code, at:f.serverTimestamp(), v:3});
+        u.sent = {id, code, at:Date.now()};
+        save();
+      }
+      CL.err = '';
+    } catch (e) { CL.err = cloudMsg(e, false); }
+  })();
+  if (cur === 'home') repaint();
+  await CL.push;
+  CL.push = null;
+  if (cur === 'home') repaint();
+  if (CL.again) { CL.again = false; pushNow(); }
+};
+const cloudLine = u => {
+  const ok = !!u.sent && u.sent.code === codeOf(u);
+  const t = ok ? `記録は、教える側に自動で届いています（${hm(u.sent.at)} に送信）。` : CL.push ? (navigator.onLine === false ? 'インターネットにつながると、自動で送ります。' : '記録を送っています…') : CL.err || '記録を送る準備をしています…';
+  return `<p class="cloud${ok ? ' ok' : CL.err && !CL.push ? ' ng' : ''}">☁ ${esc(t)}</p>`;
+};
+// --- 教える側のスマホ：全員の記録を読む ---
+const leadCloud = u => !!CL.cfg && !!u && u.role === 'lead' && !u.demo;
+const leadCheck = async () => {
+  CL.lead = 'checking'; CL.leadErr = '';
+  try {
+    const L = await fbApp('lead'), x = me(), cu = L.auth.currentUser;
+    // このスマホの教える側がログインしたアカウントでなければ解除する（記録を消して、別の人が教える側になったときなど）
+    if (cu && !(x && x.cloudMail && x.cloudMail === cu.email)) await L.m.auth.signOut(L.auth);
+    CL.lead = L.auth.currentUser ? 'in' : 'out';
+    CL.mail = CL.lead === 'in' ? L.auth.currentUser.email || '' : '';
+  } catch (e) { CL.lead = 'error'; CL.leadErr = cloudMsg(e, true); }
+  if (CL.lead === 'in') cloudFetch(); else repaintStaff();
+};
+const cloudFetch = async () => {
+  if (CL.busy) return;
+  CL.busy = true; CL.leadErr = ''; repaintStaff();
+  try {
+    const L = await fbApp('lead'), f = L.m.fs;
+    if (!L.auth.currentUser) { CL.lead = 'out'; return; }
+    // サーバーから読む（電波がないときに、空の一覧で上書きしないように）
+    const snap = await f.getDocsFromServer(f.collection(L.db, 'members')), docs = [];
+    snap.forEach(d => { const x = d.data() || {}; docs.push({id:d.id, code:x.code, at:x.at && x.at.toMillis ? x.at.toMillis() : 0}); });
+    applyCloud(docs);
+    CL.at = Date.now();
+  } catch (e) { CL.leadErr = cloudMsg(e, true); }
+  finally { CL.busy = false; repaintStaff(); }
+};
+// クラウドの記録を、教える側の一覧（取りこんだ記録と同じあつかい）に入れる。クラウドから消えた人は一覧からも外す
+const applyCloud = docs => {
+  const keep = new Set();
+  for (const d of docs) {
+    const p = typeof d.code === 'string' ? readText(d.code) : null;
+    if (!p) continue;
+    let u = S.users.find(x => x.cloud === d.id);
+    if (!u) { u = {id:'c' + Date.now().toString(36) + S.users.length, name:p.name, role:'new', since:p.since, imp:true, cloud:d.id}; S.users.push(u); }
+    u.name = p.name; u.since = p.since || u.since; u.upd = d.at;
+    S.rec[u.id] = p.rec;
+    keep.add(d.id);
+  }
+  S.users = S.users.filter(x => { if (!x.cloud || keep.has(x.cloud)) return true; delete S.rec[x.id]; return false; });
+  save();
+};
+const dropCloud = () => { S.users = S.users.filter(x => { if (!x.cloud) return true; delete S.rec[x.id]; return false; }); save(); };
+const leadTick = () => {
+  const u = me();
+  if (!['staff', 'manual', 'cat', 'item', 'edit', 'add'].includes(cur) || !leadCloud(u)) return;
+  if (!CL.lead) leadCheck();
+  else if (cur === 'staff' && CL.lead === 'in' && !CL.busy && !CL.leadErr && Date.now() - CL.at > 60000) cloudFetch();
+};
+// 入力中の欄があるときは、書きかえない（打っている文字が消えないように）
+const repaint = () => { const a = document.activeElement; if ($('#view form[data-form=item-save]') || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && $('#view').contains(a))) return; render(true); };
+const repaintStaff = () => { if (['staff', 'manual', 'cat', 'item', 'edit', 'add'].includes(cur)) repaint(); };
+window.addEventListener('online', () => sync());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { sync(); leadTick(); manualFetch(); } });
+
+// ===== 5-3. マニュアルの編集（教える側） =====
+// 編集したマニュアルは1つの文書（JSON）にまとめて保存する。
+// ・クラウドを使うとき：Cloud Firestore の manual/current。だれでも読めて、書きかえられるのは教える側だけ（ルールで決める）。
+//   新人のアプリは、開いたときに読みこんで、このスマホにも取っておく（電波がないときは前に読んだものを使う）
+// ・クラウドを使わないとき、デモ用の教える側のとき：このスマホだけに保存する
+// 項目を削除しても ORDER からは消さない。新しい項目は ORDER の最後に足す（記録のリンクの並び順を変えないため）
+const MKEY = 'shinjin-navi-manual';
+let ED = null, askDel = '', askManReset = false, manPending = false, SAVING = false;
+const clone = o => JSON.parse(JSON.stringify(o));
+const str = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
+const strs = v => Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
+// 読みこんだマニュアルの項目を、アプリで使える形にそろえる（形がおかしいものは使わない）
+const normItem = x => {
+  if (!x || typeof x !== 'object' || !/^\w{1,24}$/.test(x.id || '') || !catOf(x.cat) || !str(x.title, 60).trim()) return null;
+  const secs = (Array.isArray(x.secs) ? x.secs : []).map(o => {
+    const n = {};
+    if (!o || typeof o !== 'object') return n;
+    if (typeof o.h === 'string' && o.h) n.h = o.h;
+    if (strs(o.ul).length) n.ul = strs(o.ul);
+    if (strs(o.ol).length) n.ol = strs(o.ol);
+    const t = (Array.isArray(o.tbl) ? o.tbl : []).filter(r => Array.isArray(r) && r.length).map(r => r.map(c => String(c)));
+    if (t.length) n.tbl = t;
+    if (typeof o.lab === 'string' && o.lab && typeof o.p === 'string') n.lab = o.lab;
+    if (typeof o.p === 'string' && o.p) n.p = o.p;
+    return n;
+  }).filter(n => Object.keys(n).length);
+  const qs = (Array.isArray(x.qs) ? x.qs : []).filter(q => q && typeof q.t === 'string' && q.t && Array.isArray(q.c) && q.c.length === 3 && [0, 1, 2].includes(q.a))
+    .map(q => ({t:q.t, c:q.c.map(String), a:q.a, why:str(q.why, 2000)}));
+  const i = {id:x.id, cat:x.cat, title:str(x.title, 60), sum:str(x.sum, 400), kw:str(x.kw, 600)};
+  if (typeof x.sl === 'string' && x.sl) i.sl = str(x.sl, 40);
+  return Object.assign(i, {steps:strs(x.steps), secs, ask:str(x.ask, 2000), point:str(x.point, 2000), ng:str(x.ng, 2000), rel:strs(x.rel), qs});
+};
+// マニュアルを入れかえる（m が null なら編集前のもの）
+const setManual = m => {
+  const seen = new Set(), items = [];
+  for (const x of (m && Array.isArray(m.items) ? m.items : BASE_ITEMS)) { const i = normItem(clone(x)); if (i && !seen.has(i.id)) { seen.add(i.id); items.push(i); } }
+  if (!items.length) items.push(...clone(BASE_ITEMS));
+  ITEMS.splice(0, ITEMS.length, ...items);
+  const ord = BASE_ORDER.slice();
+  for (const id of strs(m && m.order)) if (!ord.includes(id)) ord.push(id);
+  for (const i of ITEMS) if (!ord.includes(i.id)) ord.push(i.id);
+  ORDER.splice(0, ORDER.length, ...ord);
+  for (const i of ITEMS) i.rel = i.rel.filter(r => r !== i.id && byId(r));
+  buildIdx();
+};
+const readMan = () => { try { const o = JSON.parse(localStorage.getItem(MKEY)); return o && typeof o.json === 'string' ? o : null; } catch (e) { return null; } };
+const writeMan = json => { try { if (json) localStorage.setItem(MKEY, JSON.stringify({json})); else localStorage.removeItem(MKEY); } catch (e) {} };
+const parseMan = json => { try { const m = JSON.parse(json); return m && Array.isArray(m.items) ? m : null; } catch (e) { return null; } };
+const cloudMan = () => { const c = readMan(); return c ? parseMan(c.json) : null; };
+// このスマホで使うマニュアル：このスマホで編集したもの → クラウドから読んだもの → 編集前のもの
+const useManual = () => { setManual(S.man || cloudMan()); QA = {}; };
+const manNow = () => S.man || cloudMan();   // いま使っている編集ずみのマニュアル（なければ null）
+// クラウドのマニュアルを読む。変わっていたら入れかえる
+const manualFetch = async () => {
+  if (!CL.cfg || S.man || Date.now() - (CL.manAt || 0) < 20000) return;
+  CL.manAt = Date.now();
+  let json = '';
+  try {
+    const A = await fbApp('new'), f = A.m.fs;
+    const snap = await f.getDocFromServer(f.doc(A.db, 'manual', 'current'));
+    json = snap.exists() ? String(snap.data().json || '') : '';
+  } catch (e) { return; }   // 電波がないときなどは、前に読んだマニュアルのまま
+  const c = readMan();
+  if ((c ? c.json : '') === json || (json && !parseMan(json))) return;
+  writeMan(json);
+  if (S.man) return;
+  if (cur === 'test' && T) { manPending = true; return; }   // テストの途中では入れかえない
+  useManual(); T = null;
+  toast('マニュアルが新しくなりました');
+  repaint();
+};
+// 編集した内容をどこに保存するか
+const editWhere = u => !u || u.role !== 'lead' ? '' : !CL.cfg || u.demo ? 'local' : CL.lead === 'in' ? 'cloud' : !CL.lead || CL.lead === 'checking' ? 'checking' : 'signin';
+const whereNote = w => ({
+  cloud:'保存すると、クラウドを通して、新人みんなのアプリに反映されます。',
+  local:CL.cfg ? 'デモ用の教える側なので、保存した内容はこのスマホだけに反映されます（クラウドには送りません）。' : '保存した内容は、このスマホのアプリだけに反映されます。',
+  signin:'編集した内容を新人みんなに届けるには、先に「進み具合」の画面で、Firebase のアカウントでクラウドにログインしてください。',
+  checking:'クラウドを確かめています…'})[w] || '';
+const withTime = (p, ms) => Promise.race([p, new Promise((ok, ng) => setTimeout(() => ng(Object.assign(new Error('timeout'), {code:'deadline-exceeded'})), ms))]);
+// 編集したマニュアルを保存する
+const saveManual = async (items, order) => {
+  const w = editWhere(me()), m = {v:1, at:Date.now(), order, items};
+  if (w === 'cloud') {
+    if (navigator.onLine === false) throw Object.assign(new Error('offline'), {code:'unavailable'});
+    const L = await fbApp('lead'), f = L.m.fs, json = JSON.stringify(m);
+    await withTime(f.setDoc(f.doc(L.db, 'manual', 'current'), {json, at:f.serverTimestamp(), v:1}), 20000);
+    writeMan(json);
+  } else if (w === 'local') { S.man = m; save(); }
+  else throw Object.assign(new Error('signin'), {code:'signin'});
+  useManual();
+};
+// 編集前のマニュアルに戻す
+const resetManual = async () => {
+  if (S.man) { delete S.man; save(); }
+  else if (editWhere(me()) === 'cloud') {
+    const L = await fbApp('lead'), f = L.m.fs;
+    await withTime(f.deleteDoc(f.doc(L.db, 'manual', 'current')), 20000);
+    writeMan('');
+  } else throw Object.assign(new Error('signin'), {code:'signin'});
+  useManual();
+};
+const editMsg = e => {
+  const c = String((e && e.code) || '');
+  if (c === 'signin') return 'クラウドにログインしてから保存してください（「進み具合」の画面）。';
+  if (c === 'permission-denied') return 'マニュアルを保存する権限がありません。Firestore のルールを、マニュアルの部分が入った新しいルールに貼りかえてください。';
+  if (c === 'sdk' || /network|unavailable|deadline/.test(c)) return 'インターネットにつながらないため、保存できませんでした。電波のよい所で、もう一度保存してください。';
+  return cloudMsg(e, true);
+};
+// --- 編集画面の文字と、マニュアルの項目の形を行き来する ---
+// 文中のリンク [[k1]] は、編集画面では [[項目のタイトル]] で見せる
+const toTitles = s => String(s || '').replace(/\[\[(\w+)\]\]/g, (m, id) => { const t = byId(id); return t ? `[[${t.title}]]` : ''; });
+const toIds = s => String(s || '').replace(/\[\[([^\[\]]+)\]\]/g, (m, t) => { t = t.trim(); const i = ITEMS.find(x => x.title === t) || byId(t); return i ? `[[${i.id}]]` : t; });
+// くわしい説明（secs）を、書きやすい文字にする。■ 見出し／・箇条書き／1. 番号つき／| 表 |／ラベル：文
+const secsText = secs => (secs || []).map(o => [o.h ? '■ ' + o.h : '', ...(o.ul || []).map(x => '・' + x), ...(o.ol || []).map((x, k) => (k + 1) + '. ' + x),
+  ...(o.tbl || []).map(r => '| ' + r.join(' | ') + ' |'), o.p ? (o.lab ? o.lab + '：' : '') + o.p : ''].filter(Boolean).join('\n')).join('\n\n');
+const textSecs = text => {
+  const secs = [];
+  let o = null;
+  const kind = x => ['ul', 'ol', 'tbl', 'p'].find(k => x[k]);
+  const open = k => { if (!o || (kind(o) && (kind(o) !== k || k === 'p'))) { o = {}; secs.push(o); } return o; };
+  for (const raw of String(text || '').split('\n')) {
+    const t = raw.trim();
+    let m;
+    if (!t) { if (o && kind(o)) o = null; continue; }
+    if ((m = t.match(/^■\s*(.*)$/))) { o = {h:m[1].trim()}; secs.push(o); }
+    else if ((m = t.match(/^[・•●＊*]\s*(.+)$/))) { const x = open('ul'); (x.ul = x.ul || []).push(m[1].trim()); }
+    else if ((m = t.match(/^[0-9０-９]+\s*[.．)）]\s*(.+)$/))) { const x = open('ol'); (x.ol = x.ol || []).push(m[1].trim()); }
+    else if (t.length > 1 && /^[|｜].*[|｜]$/.test(t)) { const x = open('tbl'); (x.tbl = x.tbl || []).push(t.slice(1, -1).split(/[|｜]/).map(c => c.trim())); }
+    else { const x = open('p'), lm = t.match(/^([^：:]{1,6})[：:]\s*(.+)$/); if (lm) { x.lab = lm[1].trim(); x.p = lm[2].trim(); } else x.p = t; }
+  }
+  for (const x of secs) if (x.tbl) { const w = Math.max(...x.tbl.map(r => r.length)); x.tbl = x.tbl.map(r => r.concat(Array(w - r.length).fill(''))); }
+  return secs.filter(x => x.h || kind(x));
+};
+const blankQ = () => ({t:'', c:['', '', ''], a:-1, why:'', del:false});
+const toForm = i => ({id:i.id, cat:i.cat, title:i.title, sum:i.sum, kw:i.kw, sl:i.sl || '', steps:i.steps.map(toTitles).join('\n'), secs:toTitles(secsText(i.secs)),
+  ask:i.ask, point:i.point, ng:i.ng, rel:i.rel.slice(), qs:i.qs.length ? i.qs.map(q => ({t:q.t, c:q.c.slice(), a:q.a, why:q.why, del:false})) : [blankQ()], err:'', busy:false});
+const blankForm = cid => ({id:'', cat:catOf(cid) ? cid : CATS[0].id, title:'', sum:'', kw:'', sl:'', steps:'', secs:'', ask:'', point:'', ng:'', rel:[], qs:[blankQ()], err:'', busy:false, isNew:true});
+// 編集画面の入力を読む
+const collect = f => {
+  const g = n => f.elements[n] ? f.elements[n].value : '', on = [...f.querySelectorAll('input[name=rel]:checked')].map(x => x.value);
+  Object.assign(ED, {cat:g('cat'), title:g('title'), sum:g('sum'), kw:g('kw'), sl:g('sl'), steps:g('steps'), secs:g('secs'), ask:g('ask'), point:g('point'), ng:g('ng'),
+    rel:ED.rel.filter(r => on.includes(r)).concat(on.filter(r => !ED.rel.includes(r)))});   // 関連する項目は、もとの並び順のまま
+  ED.qs = ED.qs.map((q, k) => { const r = f.querySelector(`input[name=qa${k}]:checked`), d = f.elements['qd' + k];
+    return {t:g('qt' + k), c:[0, 1, 2].map(j => g(`qc${k}_${j}`)), a:r ? Number(r.value) : -1, why:g('qw' + k), del:!!(d && d.checked)}; });
+};
+// 入力を、マニュアルの項目の形にする。足りないところがあれば err を返す
+const fromForm = (d, id) => {
+  const title = d.title.trim(), sum = d.sum.trim();
+  if (!title) return {err:'タイトルを入れてください。'};
+  if (ITEMS.some(x => x.title === title && x.id !== id)) return {err:'同じタイトルの項目がほかにあります。別のタイトルにしてください。'};
+  if (!sum) return {err:'「ひとことで」を入れてください。'};
+  const qs = [];
+  for (const [k, q] of d.qs.entries()) {
+    const t = q.t.trim(), c = q.c.map(x => x.trim());
+    if (q.del || (!t && !c.some(Boolean) && !q.why.trim())) continue;   // 消す問題と、空の問題は入れない
+    if (!t) return {err:`問題${k + 1}の問題文を入れてください。`};
+    if (c.some(x => !x)) return {err:`問題${k + 1}の選択肢を3つとも入れてください。`};
+    if (new Set(c).size < 3) return {err:`問題${k + 1}に同じ選択肢があります。`};
+    if (![0, 1, 2].includes(q.a)) return {err:`問題${k + 1}の正解を選んでください（選択肢の左の丸）。`};
+    qs.push({t, c, a:q.a, why:q.why.trim()});
+  }
+  const lines = v => toIds(v).split('\n').map(x => x.trim().replace(/^(?:[0-9０-９]+\s*[.．)）]|[・•])\s*/, '')).filter(Boolean);
+  const item = {id, cat:catOf(d.cat) ? d.cat : CATS[0].id, title, sum, kw:d.kw.trim()};
+  const sl = d.sl.trim();
+  if (sl && sl !== '手順') item.sl = sl;
+  return {item:Object.assign(item, {steps:lines(d.steps), secs:textSecs(toIds(d.secs)), ask:d.ask.trim(), point:d.point.trim(), ng:d.ng.trim(), rel:d.rel.filter(r => r !== id && byId(r)), qs})};
+};
+const newId = () => { let id; do { id = 'x' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); } while (ORDER.includes(id) || byId(id)); return id; };
+// 項目を、その章の最後に入れる
+const putInCat = (items, item) => {
+  let k = -1;
+  items.forEach((x, n) => { if (x.cat === item.cat) k = n; });
+  if (k < 0) { const ci = CATS.findIndex(c => c.id === item.cat); k = items.findIndex(x => CATS.findIndex(c => c.id === x.cat) > ci) - 1; if (k < -1) k = items.length - 1; }
+  items.splice(k + 1, 0, item);
+};
+// 項目を削除したときは、ほかの項目の「関連する項目」とリンクからも外す（リンクはタイトルの文字にする）
+const dropItem = (items, id) => {
+  const gone = byId(id), fix = v => String(v).split(`[[${id}]]`).join(gone ? gone.title : '');
+  return items.filter(i => i.id !== id).map(i => Object.assign(i, {rel:(i.rel || []).filter(r => r !== id), steps:(i.steps || []).map(fix),
+    secs:(i.secs || []).map(o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'tbl' ? v.map(r => r.map(fix)) : Array.isArray(v) ? v.map(fix) : fix(v)])))}));
+};
+
+// ===== 6. 画面の部品 =====
+const I = {
+  home:'<path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  check:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.8-5.2"/>',
+  quiz:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-5 4V5.5z"/><path d="M10 8.6a2.1 2.1 0 1 1 3 1.9c-.6.3-1 .8-1 1.4"/><path d="M12 13.9v.1"/>',
+  staff:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.1A5 5 0 0 1 21 19"/>',
+  book:'<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5"/>'
+};
+const icon = k => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + I[k] + '</svg>';
+const hanko = () => '<svg class="hanko" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="22" cy="22" r="15.2" fill="none" stroke="currentColor" stroke-width="1"/><text x="22" y="29" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor" font-family="Zen Maru Gothic, sans-serif">済</text></svg>';
+let fresh = '';
+const stampCard = (uid, flash) => {
+  const u = S.users.find(x => x.id === uid), r = recOf(uid), n = doneCount(uid), N = ITEMS.length;
+  let k = 0;
+  const rows = CATS.map(c => {
+    const slots = inCat(c.id).map(i => {
+      k++;
+      const on = !!r.done[i.id];
+      return `<a class="slot${on ? ' on' : ''}${flash === i.id ? ' new' : ''}" href="#item-${i.id}" style="--r:${k * 37 % 23 - 11}deg" aria-label="${k}. ${esc(i.title)}（${on ? '覚えた' : 'まだ'}）">${on ? hanko() : '<span>' + k + '</span>'}</a>`;
+    }).join('');
+    return `<div class="sc-row"><div class="sc-cat">${esc(c.name)}<small>${doneCount(uid, c.id)}/${inCat(c.id).length}</small></div><div class="slots">${slots}</div></div>`;
+  }).join('');
+  const msg = n === N ? 'ぜんぶ覚えました。全体チェックテストに挑戦しましょう' : `あと${N - n}項目でそろいます`;
+  return `<section class="sc" aria-label="研修スタンプカード"><div class="sc-top"><h2>研修スタンプカード</h2><b>${esc(u ? u.name : '')}さん</b></div>${rows}
+    <div class="sc-total"><span class="big">${n}<small>/${N}</small></span><span>覚えた項目 ${pct(n, N)}%<br><span class="sub">${msg}</span></span></div></section>`;
+};
+const itemRow = (i, q, tail) => {
+  const u = me(), on = u && u.role === 'new' && recOf(u.id).done[i.id];
+  return `<li class="row"><a class="row-a" href="#item-${i.id}"><span class="dot${on ? ' on' : ''}" aria-hidden="true">${on ? '済' : ITEMS.indexOf(i) + 1}</span><span class="row-t"><b>${hl(i.title, q)}</b><span class="sub">${esc(catOf(i.cat).name)}｜${hl(i.sum, q)}</span></span></a>${tail || ''}</li>`;
+};
+const catRow = (uid, c) => {
+  const n = inCat(c.id).length, d = uid ? doneCount(uid, c.id) : 0;
+  return `<li class="row"><a class="row-a" href="#cat-${c.id}"><span class="row-t"><b>${esc(c.name)}</b><span class="sub">${esc(c.note)}・${n}項目</span>${uid ? `<span class="bar"><i style="width:${pct(d, n)}%"></i></span>` : ''}</span>${uid ? `<span class="num">${d}/${n}</span>` : ''}</a></li>`;
+};
+const searchForm = q => `<form class="search" role="search" data-form="search"><label class="vh" for="q">マニュアルをさがす</label><input id="q" name="q" type="search" value="${esc(q)}" placeholder="例：お子様連れ、領収書、やけど" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">さがす</button></form>`;
+let SQ = '';
+const results = q => {
+  if (!q.trim()) return '<p class="sub">言葉を入れると、すぐに結果が出ます。</p>';
+  const hits = search(q);
+  if (!hits.length) return '<div class="box ask"><h3>見つかりませんでした</h3><p>別の言葉で試してください。迷ったときは自分で判断せず、時間帯責任者に聞きましょう。</p></div>';
+  return `<p class="sub">${hits.length}件</p><ul class="list">${hits.map(i => itemRow(i, q)).join('')}</ul>`;
+};
+const tableHtml = t => `<table class="tbl"><thead><tr>${t[0].map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(row => `<tr>${row.map((v, k) => `<td data-l="${esc(t[0][k])}">${rich(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const secHtml = s => `<section class="sec">${s.h ? `<h2 class="h3">${esc(s.h)}</h2>` : ''}${s.ul ? `<ul class="dots">${s.ul.map(x => `<li>${labeled(x)}</li>`).join('')}</ul>` : ''}${s.ol ? `<ol class="steps sm">${s.ol.map(x => `<li><span>${rich(x)}</span></li>`).join('')}</ol>` : ''}${s.tbl ? tableHtml(s.tbl) : ''}${s.p ? `<p>${s.lab ? `<b>${esc(s.lab)}</b>：` : ''}${rich(s.p)}</p>` : ''}</section>`;
+let QA = {};
+const quizBlock = (i, picked) => {
+  if (!i.qs.length) return '';
+  const q = i.qs[0], done = picked !== undefined;
+  const ch = q.c.map((t, k) => {
+    const cls = done ? (k === q.a ? ' right' : k === picked ? ' wrong' : '') : '';
+    return `<button class="choice${cls}" type="button" data-act="ans" data-id="${i.id}" data-k="${k}"${done ? ' disabled' : ''}><span class="mk" aria-hidden="true">${'ABC'[k]}</span><span>${esc(t)}</span></button>`;
+  }).join('');
+  const fb = done ? `<div class="fb ${picked === q.a ? 'ok' : 'no'}"><b>${picked === q.a ? '正解！' : '正解は ' + 'ABC'[q.a] + ' です'}</b><p>${esc(q.why)}</p></div>` : '';
+  const again = done ? `<button class="link" type="button" data-act="retry" data-id="${i.id}">もう一度答える</button>` : '';
+  return `<section class="quiz" aria-label="理解度チェック"><h2 class="h2">理解度チェック</h2><p class="qt">${esc(q.t)}</p>${ch}${fb}${again}</section>`;
+};
+// テスト：kind が all なら全項目から1問ずつ、ch ならその章の問題からランダムに最大10問。選択肢の順番も毎回入れかえる
+let T = null, showEx = false, askReset = false, askRm = '', impMsg = '', LOCK = null, pwMsg = '';
+const newTest = (kind, cat) => {
+  const list = kind === 'all'
+    ? mix(QI()).map(i => ({id:i.id, qi:Math.floor(Math.random() * i.qs.length)}))
+    : mix(inCat(cat).flatMap(i => i.qs.map((q, qi) => ({id:i.id, qi})))).slice(0, CH_MAX);
+  list.forEach(x => { x.ord = mix([0, 1, 2]); });
+  T = {kind, cat, list, n:0, ans:{}, res:null};
+};
+const qOf = x => byId(x.id).qs[x.qi];
+const tName = () => T.kind === 'all' ? '全体チェックテスト' : catOf(T.cat).name + 'のテスト';
+const ctaCards = r => `<div class="duo">
+    <a class="card cta" href="#quiz"><b>章ごとのテスト</b><span class="sub">${CATS.length}つの章ごとに、問題がランダムに出ます。合格 ${chPassed(r)}/${CATS.length}章</span></a>
+    <button class="card cta" type="button" data-act="t-open"><b>全体チェックテスト</b><span class="sub">全${QI().length}問・${passN()}問以上で合格<br>前回：${testLabel(lastTest(r))}</span></button></div>`;
+const exportBox = u => {
+  if (!showEx) return '<button class="btn ghost" type="button" data-act="export">送る文章をつくる</button>';
+  const text = exportText(u);
+  return `<div class="imp"><label class="vh" for="ex">送る文章</label><textarea id="ex" class="field" rows="6" readonly>${esc(text)}</textarea>
+    <div class="btns"><a class="btn" href="https://line.me/R/share?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">LINEで送る</a><button class="btn ghost" type="button" data-act="copy">コピーする</button></div></div>`;
+};
+const shareApp = lead => `<section class="card"><h2 class="h2">${lead ? '新人にアプリのリンクを送る' : 'アプリのリンクを送る'}</h2><p class="sub">LINEで送ったリンクをタップするだけで、それぞれのスマホで開けます。${CL.cfg ? (lead ? '新人が名前を登録すると、記録が自動でこの一覧に届きます。' : '記録は、開いた人のスマホとクラウドに保存されます。') : '記録は、開いた人のスマホに保存されます。'}</p>
+  <div class="btns"><a class="btn" href="https://line.me/R/share?text=${encodeURIComponent(appText())}" target="_blank" rel="noopener">LINEで送る</a><button class="btn ghost" type="button" data-act="copy-link">リンクをコピー</button></div>
+  <p class="url" id="applink">${esc(APP)}</p></section>`;
+const aboutLink = '<p class="note"><a href="#about">このアプリについて</a></p>';
+// 教える側の一覧の上に出す、クラウドの記録の欄
+const cloudCard = u => {
+  if (!CL.cfg || !u || u.role !== 'lead') return '';
+  if (u.demo) return '<section class="card cl"><h2 class="h2">☁ クラウドの記録</h2><p class="sub">デモ用の教える側では、クラウドの記録は見られません。自分の名前で教える側を登録すると、Firebase のアカウントでログインして、新人のスマホから届いた記録を見られます。</p></section>';
+  if (CL.lead === 'in') return `<div class="clbar" role="status"><span>☁ ${CL.busy ? 'クラウドから読みこんでいます…' : CL.leadErr ? esc(CL.leadErr) : `クラウドから読みこみました（${hm(CL.at)}）`}</span><button class="btn sm ghost" type="button" data-act="cl-get"${CL.busy ? ' disabled' : ''}>最新にする</button></div>`;
+  if (CL.lead === 'out') return `<form class="card cl" data-form="cl-in"><h2 class="h2">☁ 新人のスマホから届く記録を見る</h2><p class="sub">新人がアプリで覚えた項目やテストの結果は、自動でクラウド（Firebase）に保存されます。見るには、Firebase に登録した教える側のメールアドレスとパスワードでログインしてください。このスマホで1回ログインすれば、次からは自動で読みこみます。</p>
+    <label for="cm">メールアドレス</label><input id="cm" class="field" name="cm" type="email" autocomplete="username" value="${esc(CL.typed)}">
+    <label for="cp">パスワード</label><input id="cp" class="field" name="cp" type="password" autocomplete="current-password">
+    ${CL.leadErr ? `<p class="err" role="alert">${esc(CL.leadErr)}</p>` : ''}<button class="btn" type="submit"${CL.busy ? ' disabled' : ''}>${CL.busy ? 'ログインしています…' : 'ログイン'}</button></form>`;
+  if (CL.lead === 'error') return `<section class="card cl"><h2 class="h2">☁ クラウドの記録</h2><p class="err" role="alert">${esc(CL.leadErr)}</p><button class="btn sm ghost" type="button" data-act="cl-retry">もう一度</button></section>`;
+  return '<div class="clbar" role="status"><span>☁ クラウドを確かめています…</span></div>';
+};
+// 「このアプリについて」に出す、クラウド保存の状態（GitHub Pages 版だけ）
+const cloudState = () => {
+  if (!HOSTED) return '';
+  const t = CL.cfg ? `クラウドにつながる設定になっています（プロジェクト：${CL.cfg.projectId}）。${CL.err}`
+    : {none:'firebase-config.js がないため、記録はこのスマホだけに保存されます。', syntax:'firebase-config.js の書き方が正しくありません。「const firebaseConfig = { … };」の部分だけを貼り付けてください。', bad:'firebase-config.js の中に firebaseConfig が見つかりません。', slow:'firebase-config.js を読みこめませんでした。インターネットを確かめてください。'}[CL.cfgMsg] || '';
+  return t ? `<h2 class="h2">クラウド保存の状態</h2><p class="sub" id="cloudstate">${esc(t)}</p>` : '';
+};
+
+// ===== 7. 画面 =====
+// --- マニュアルの編集（教える側） ---
+// 項目のページの上に出す「編集」「削除」
+const editBar = i => {
+  const w = editWhere(me());
+  if (w === 'checking') return '';
+  if (w === 'signin') return `<p class="sub edbar">この項目を編集するには、<a href="#staff">「進み具合」の画面</a>でクラウドにログインしてください。</p>`;
+  if (askDel === i.id) return `<div class="box ask"><h3>「${esc(i.title)}」を削除しますか？</h3><p>${w === 'cloud' ? '新人みんなのアプリから、この項目がなくなります。' : 'このスマホのアプリから、この項目がなくなります。'}スタンプやテストの記録は残りますが、数には入らなくなります。</p><div class="btns"><button class="btn" type="button" data-act="del-yes" data-id="${i.id}"${SAVING ? ' disabled' : ''}>${SAVING ? '削除しています…' : '削除する'}</button><button class="btn ghost" type="button" data-act="del-no">やめる</button></div></div>`;
+  return `<div class="btns edbar"><a class="btn ghost" href="#edit-${i.id}">この項目を編集</a><button class="btn ghost" type="button" data-act="del" data-id="${i.id}">削除</button></div>`;
+};
+// 編集画面の、テスト問題1つ分
+const qField = (q, k) => `<fieldset class="qf"><legend>問題${k + 1}${k === 0 ? '（理解度チェックにも出ます）' : ''}</legend>
+  <label for="qt${k}">問題文</label><textarea id="qt${k}" class="field" name="qt${k}" rows="2">${esc(q.t)}</textarea>
+  <p class="lbl">選択肢（正解の左の丸を選ぶ）</p>
+  ${[0, 1, 2].map(j => `<div class="opt"><input type="radio" id="qa${k}_${j}" name="qa${k}" value="${j}"${q.a === j ? ' checked' : ''} aria-label="${'ABC'[j]}を正解にする"><span class="mk" aria-hidden="true">${'ABC'[j]}</span><input class="field" name="qc${k}_${j}" value="${esc(q.c[j])}" aria-label="選択肢${'ABC'[j]}"></div>`).join('')}
+  <label for="qw${k}">解説（正解の理由）</label><textarea id="qw${k}" class="field" name="qw${k}" rows="2">${esc(q.why)}</textarea>
+  <label class="chk"><input type="checkbox" name="qd${k}"${q.del ? ' checked' : ''}> この問題を消す</label></fieldset>`;
+const editGate = w => `<div class="narrow"><a class="back" href="#manual">← マニュアル</a><h1 class="h1">マニュアルの編集</h1>${w === 'checking' ? '<div class="clbar" role="status"><span>☁ クラウドを確かめています…</span></div>'
+  : `<div class="box ask"><h3>クラウドへのログインが必要です</h3><p>${esc(whereNote('signin'))}</p></div><a class="btn" href="#staff">「進み具合」の画面へ</a>`}</div>`;
+const editForm = () => {
+  const d = ED, back = d.isNew ? '#cat-' + d.cat : '#item-' + d.id, others = ITEMS.filter(i => i.id !== d.id), ta = (n, label, rows, note) =>
+    `<label for="e-${n}">${label}${note ? ` <small>${note}</small>` : ''}</label><textarea id="e-${n}" class="field" name="${n}" rows="${rows}">${esc(d[n])}</textarea>`;
+  return `<div class="narrow"><a class="back" href="${back}">← もどる</a><h1 class="h1">${d.isNew ? '項目を追加' : '項目を編集'}</h1><p class="sub">${esc(whereNote(editWhere(me())))}</p>
+  <form class="card edit" data-form="item-save" novalidate>
+    <label for="e-cat">章</label><select id="e-cat" class="field" name="cat">${CATS.map(c => `<option value="${c.id}"${c.id === d.cat ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+    <label for="e-title">タイトル <small class="req">必須</small></label><input id="e-title" class="field" name="title" maxlength="40" value="${esc(d.title)}" autocomplete="off">
+    ${ta('sum', 'ひとことで <small class="req">必須</small>', 3)}
+    <label for="e-sl">手順の見出し</label><input id="e-sl" class="field" name="sl" value="${esc(d.sl)}" placeholder="手順" autocomplete="off">
+    ${ta('steps', '手順', 7, '1行に1つ')}
+    ${ta('secs', 'くわしい説明・表', 9)}
+    <details class="hint"><summary>くわしい説明の書き方</summary><pre>■ 見出し\n・箇条書き\n1. 番号つきの手順\n| 表の見出し | 表の見出し |\n| 表の中身 | 表の中身 |\n例：ラベルをつけた文</pre><p class="sub">空いた行で区切ると、別のまとまりになります。ほかの項目へのリンクは [[項目のタイトル]] と書きます（手順でも使えます）。</p></details>
+    ${ta('ask', '自分で判断しないで確認すること', 3)}
+    ${ta('point', 'ポイント', 3)}
+    ${ta('ng', 'よくある間違い', 3)}
+    <label for="e-kw">検索用の言葉 <small>スペースで区切る</small></label><input id="e-kw" class="field" name="kw" value="${esc(d.kw)}" autocomplete="off">
+    <details class="hint"><summary>関連する項目（${d.rel.length}）</summary><div class="rels">${others.map(i => `<label class="chk"><input type="checkbox" name="rel" value="${i.id}"${d.rel.includes(i.id) ? ' checked' : ''}> ${esc(i.title)}</label>`).join('')}</div></details>
+    <h2 class="h2 qh">テスト問題</h2><p class="sub">章ごとのテストと全体チェックテストに使われます。問題がない項目は、テストに出ません。</p>
+    ${d.qs.map(qField).join('')}
+    <button class="btn ghost" type="button" data-act="q-add">＋ 問題を増やす</button>
+    ${d.err ? `<p class="err" role="alert" id="ederr">${esc(d.err)}</p>` : ''}
+    <div class="btns"><button class="btn" type="submit"${d.busy ? ' disabled' : ''}>${d.busy ? '保存しています…' : '保存する'}</button><a class="btn ghost" href="${back}">やめる</a></div>
+  </form></div>`;
+};
+const V = {};
+const resetBox = () => askReset ? '<div class="box ask"><h3>このスマホの記録をすべて消しますか？</h3><p>新人の記録と利用者の登録がすべて消え、最初の画面に戻ります。</p><div class="btns"><button class="btn" type="button" data-act="reset-yes">消す</button><button class="btn ghost" type="button" data-act="reset-no">やめる</button></div></div>'
+  : '<button class="link" type="button" data-act="reset">このスマホの記録をすべて消す</button>';
+// 教える側のパスワードを決める画面と、入れる画面
+const lockView = () => {
+  const u = LOCK.id ? S.users.find(x => x.id === LOCK.id) : null, name = u ? u.name : LOCK.name;
+  const msg = LOCK.msg ? `<p class="err" role="alert">${esc(LOCK.msg)}</p>` : '';
+  if (LOCK.kind === 'set') return `<div class="narrow"><h1 class="h1">教える側のパスワードを決める</h1><p>${esc(name)}さんが教える側の画面を開くときのパスワードです。新人が勝手に教える側の画面を開けないようにします。</p>
+    <form class="card lock" data-form="pwset"><label for="pw1">パスワード（${PW_MIN}文字以上）</label><input id="pw1" class="field" name="pw1" type="password" autocomplete="new-password">
+      <label for="pw2">もう一度</label><input id="pw2" class="field" name="pw2" type="password" autocomplete="new-password">${msg}
+      <p class="sub">忘れると、このスマホの記録を消してやり直すことになります。忘れないものにしてください。</p>
+      <div class="btns"><button class="btn" type="submit">決めてはじめる</button><button class="btn ghost" type="button" data-act="lock-cancel">もどる</button></div></form></div>`;
+  return `<div class="narrow"><h1 class="h1">${esc(name)}さん（教える側）</h1><p class="sub">教える側の画面を開くには、パスワードが必要です。</p>
+    <form class="card lock" data-form="pwin"><label for="pw">パスワード</label><input id="pw" class="field" name="pw" type="password" autocomplete="current-password">${msg}
+      ${u && u.demo ? '<p class="hint">デモ用のパスワードは 1234 です</p>' : ''}
+      <div class="btns"><button class="btn" type="submit">ひらく</button><button class="btn ghost" type="button" data-act="lock-cancel">もどる</button></div></form>
+    <details class="card more"${askReset ? ' open' : ''}><summary>パスワードを忘れたとき</summary><p>パスワードは取り出せないので、このスマホの記録をすべて消して、最初からやり直してください。新人の記録は、新人から送り直してもらえば戻せます。</p>${resetBox()}</details></div>`;
+};
+V.login = () => {
+  if (LOCK) return lockView();
+  const list = S.users.filter(u => !u.imp), has = list.length > 0;
+  return `<div class="narrow"><h1 class="h1">${has ? 'だれが使いますか？' : 'はじめに名前を入れてください'}</h1>
+  ${has ? `<p class="sub">名前を選ぶと、その人の記録で開きます。</p><ul class="list cards">${list.map(u => `<li><button class="card person" type="button" data-act="login" data-id="${esc(u.id)}"><span class="p-top"><b>${esc(u.name)}</b><span class="tag ${u.role}">${u.role === 'lead' ? '教える側' : '新人'}</span></span>${u.role === 'new'
+    ? `<span class="bar"><i style="width:${pct(doneCount(u.id), ITEMS.length)}%"></i></span><span class="sub">${doneCount(u.id)}/${ITEMS.length}項目 覚えた</span>`
+    : '<span class="sub">パスワードで開きます</span>'}</button></li>`).join('')}</ul>`
+    : '<p class="sub">記録はこのスマホに保存されます。名前は、お店で呼ばれている名前で大丈夫です。</p>'}
+  <form class="card add" data-form="add"><label for="nm"><b>${has ? '新しく使う人' : '名前'}</b></label><input id="nm" class="field" name="nm" maxlength="12" placeholder="例：さくら" autocomplete="off">
+    <div class="btns"><button class="btn" type="submit" data-role="new">新人としてはじめる</button><button class="btn ghost" type="submit" data-role="lead">教える側としてはじめる</button></div><p class="sub">教える側は、パスワードを決めて使います（1つのスマホに1人）。${CL.cfg ? '<br>新人の記録は、教える側が見られるように、クラウド（Firebase）にも保存されます。' : ''}</p></form>
+  <details class="card more"><summary>機種変更などで、前の記録を戻したいとき</summary><form data-form="restore"><label class="sub" for="rc">前に「送る文章をつくる」で作った文章を、そのまま貼り付けてください。</label><textarea id="rc" class="field" name="rc" rows="4"></textarea>${impMsg ? `<p class="sub" role="alert">${esc(impMsg)}</p>` : ''}<button class="btn" type="submit">記録を戻す</button></form></details>
+  ${has ? '' : '<p><button class="link" type="button" data-act="sample">デモ用のサンプルで試す</button></p>'}
+  <p class="note">店名は伏せて「${esc(STORE)}」としています。マニュアルの内容は、お店のやり方とすり合わせて作りました。</p>${aboutLink}</div>`;
+};
+V.home = () => {
+  const u = me(), r = recOf(u.id), next = ITEMS.filter(i => !r.done[i.id]).slice(0, 3), f = fresh;
+  fresh = '';
+  return `<div class="home"><div>${stampCard(u.id, f)}</div><div class="col">
+    ${searchForm('')}
+    <section class="card"><h2 class="h2">次に覚える</h2>${next.length ? `<ul class="list">${next.map(i => itemRow(i)).join('')}</ul>` : '<p class="sub">すべての項目にスタンプが押されています。</p>'}</section>
+    ${ctaCards(r)}
+    <section class="card"><h2 class="h2">教える側に進み具合を送る</h2>${CL.cfg && isReal(u) ? `${cloudLine(u)}<p class="sub">LINEでも送れます。送った文章は、機種変更のときに記録を戻すのにも使えます。</p>` : '<p class="sub">LINEで送ると、教える側はリンクをタップするだけで一覧に取り込めます。記録のバックアップにもなります。</p>'}${exportBox(u)}</section>
+    <section class="card"><h2 class="h2">章</h2><ul class="list">${CATS.map(c => catRow(u.id, c)).join('')}</ul></section>
+    ${aboutLink}</div></div>`;
+};
+V.cat = id => {
+  const c = catOf(id) || CATS[0], lead = me().role === 'lead', list = inCat(c.id), w = lead ? editWhere(me()) : '', can = w === 'cloud' || w === 'local';
+  // 教える側は、↑↓で並べかえられる
+  const mv = (i, k) => can ? `<span class="mvb"><button class="btn sm ghost" type="button" data-act="mv" data-id="${i.id}" data-d="-1"${k === 0 || SAVING ? ' disabled' : ''} aria-label="${esc(i.title)}を上へ">↑</button><button class="btn sm ghost" type="button" data-act="mv" data-id="${i.id}" data-d="1"${k === list.length - 1 || SAVING ? ' disabled' : ''} aria-label="${esc(i.title)}を下へ">↓</button></span>` : '';
+  return `<div class="narrow"><a class="back" href="#${lead ? 'manual' : 'home'}">← もどる</a><h1 class="h1">${esc(c.name)}</h1><p class="sub">${esc(c.note)}・${list.length}項目</p>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}<ul class="list">${list.map((i, k) => itemRow(i, '', lead ? mv(i, k) : '')).join('')}</ul>
+    ${lead ? (can ? `<a class="btn ghost wide" href="#add-${c.id}">＋ この章に項目を追加</a>` : '') : chLen(c.id) ? `<button class="btn wide" type="button" data-act="ct-start" data-id="${c.id}">この章のテストを受ける（${chLen(c.id)}問）</button>` : ''}</div>`;
+};
+V.item = id => {
+  const i = byId(id) || ITEMS[0], c = catOf(i.cat), u = me(), r = recOf(u.id), on = !!r.done[i.id], isNew = u.role === 'new';
+  const x = ITEMS.indexOf(i), prev = ITEMS[x - 1], next = ITEMS[x + 1], rel = (i.rel || []).map(byId).filter(Boolean);
+  return `<article class="narrow"><a class="back" href="#cat-${c.id}">← ${esc(c.name)}</a>
+    <p class="no">No.${x + 1}</p><h1 class="h1">${esc(i.title)}</h1><p class="lead">${esc(i.sum)}</p>
+    ${u.role === 'lead' ? editBar(i) : ''}
+    ${isNew ? `<p class="status${on ? ' on' : ''}">${on ? `スタンプ済み（${md(r.done[i.id])}）` : 'まだスタンプがありません'}</p>` : ''}
+    ${i.steps.length ? `<h2 class="h2">${esc(i.sl || '手順')}</h2><ol class="steps">${i.steps.map(s => `<li><span>${rich(s)}</span></li>`).join('')}</ol>` : ''}
+    ${(i.secs || []).map(secHtml).join('')}
+    ${i.ask ? `<div class="box ask"><h3>自分で判断しないで確認</h3><p>${esc(i.ask)}</p></div>` : ''}
+    ${i.point ? `<div class="box pt"><h3>ポイント</h3><p>${esc(i.point)}</p></div>` : ''}
+    ${i.ng ? `<div class="box ngx"><h3>よくある間違い</h3><p>${esc(i.ng)}</p></div>` : ''}
+    ${quizBlock(i, QA[i.id])}
+    ${isNew ? `<button class="btn wide${on ? ' ghost' : ''}" type="button" data-act="toggle" data-id="${i.id}">${on ? 'スタンプを外す' : '覚えた（スタンプを押す）'}</button>` : ''}
+    ${rel.length ? `<nav class="rel" aria-label="関連する項目"><h2 class="h3">関連する項目</h2><ul>${rel.map(t => `<li><a href="#item-${t.id}">${esc(t.title)}</a></li>`).join('')}</ul></nav>` : ''}
+    <nav class="pn" aria-label="前後の項目">${prev ? `<a href="#item-${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="#item-${next.id}">${esc(next.title)} →</a>` : '<span></span>'}</nav></article>`;
+};
+V.search = () => `<div class="narrow"><h1 class="h1">さがす</h1>${searchForm(SQ)}
+  <div class="chips">${HOT.map(w => `<button class="chip" type="button" data-act="hot" data-q="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+  <div id="results" aria-live="polite">${results(SQ)}</div></div>`;
+V.check = () => {
+  const u = me(), r = recOf(u.id);
+  return `<div class="narrow"><h1 class="h1">チェックリスト</h1><p class="sub">丸をタップするとスタンプを押せます。項目名をタップすると中身を開きます。</p>
+  ${CATS.map(c => `<section class="card"><h2 class="h2">${esc(c.name)} <span class="sub">${doneCount(u.id, c.id)}/${inCat(c.id).length}</span></h2><ul class="list">${inCat(c.id).map(i => {
+    const on = !!r.done[i.id], qz = r.quiz[i.id];
+    return `<li class="row"><button class="tick${on ? ' on' : ''}" type="button" data-act="toggle" data-id="${i.id}" aria-pressed="${on}" aria-label="${esc(i.title)}を${on ? 'まだに戻す' : '覚えたにする'}">${on ? hanko() : ''}</button><a class="row-t" href="#item-${i.id}"><b>${esc(i.title)}</b><span class="sub">理解度チェック：${qz === 1 ? '正解' : qz === 0 ? '不正解' : 'まだ'}</span></a></li>`;
+  }).join('')}</ul></section>`).join('')}</div>`;
+};
+V.quiz = () => {
+  const r = recOf(S.me);
+  return `<div class="narrow"><h1 class="h1">テスト</h1><p class="sub">問題も選択肢の順番も、受けるたびにランダムに変わります。8割以上で合格です。</p>
+    <section class="card"><h2 class="h2">章ごとのテスト</h2><ul class="list">${CATS.map(c => {
+      const l = lastCh(r, c.id), ok = (r.ch[c.id] || []).some(t => t.p);
+      return `<li class="row"><span class="row-t"><b>${esc(c.name)} ${ok ? '<span class="tag ok">合格</span>' : ''}</b><small>${pool(c.id) ? `${chLen(c.id)}問（全${pool(c.id)}問からランダム）` : 'まだ問題がありません'}</small><small>前回：${l ? `${l.s}/${l.t}問 ${l.p ? '合格' : '不合格'}` : 'まだ'}</small></span><button class="btn sm" type="button" data-act="ct-start" data-id="${c.id}"${pool(c.id) ? '' : ' disabled'}>はじめる</button></li>`;
+    }).join('')}</ul></section>
+    <div class="duo"><button class="card cta" type="button" data-act="t-open"><b>全体チェックテスト</b><span class="sub">全${QI().length}項目から1問ずつ・${passN()}問以上で合格<br>前回：${testLabel(lastTest(r))}</span></button></div></div>`;
+};
+V.test = () => {
+  const r = recOf(S.me), N = QI().length;
+  if (!T) {
+    return `<div class="narrow"><a class="back" href="#quiz">← テスト</a><h1 class="h1">全体チェックテスト</h1><p class="lead">マニュアル全${N}項目から1問ずつ、全${N}問。${passN()}問（8割）以上で合格です。</p>
+      <ul class="dots"><li>どの問題が出るかと、選択肢の順番は、受けるたびに変わります</li><li>答えはあとから変えられます。最後に「採点する」を押してください</li><li>間違えた問題は、正しい答えと理由を確認できます</li></ul>
+      ${r.tests.length ? `<section class="card"><h2 class="h2">これまでの結果</h2><ul class="list">${r.tests.slice().reverse().map(t => `<li class="row"><span class="row-t"><b>${t.s}/${t.t}問 ${t.p ? '合格' : '不合格'}</b><span class="sub">${md(t.d)}</span></span></li>`).join('')}</ul></section>` : ''}
+      <button class="btn wide" type="button" data-act="t-start">テストをはじめる</button></div>`;
+  }
+  const L = T.list.length;
+  if (T.res) {
+    const {score, pass, miss} = T.res;
+    return `<div class="narrow"><h1 class="h1">${esc(tName())}の結果</h1>
+      <div class="result ${pass ? 'pass' : 'fail'}"><span class="big">${score}<small>/${L}問</small></span><span class="badge">${pass ? '合格' : '不合格'}</span></div>
+      <p>${pass ? (score === L ? '全問正解です。' : '合格です。') + (CL.cfg && isReal(me()) ? '結果は、教える側に自動で届きます。' : 'ホームの「送る文章をつくる」から、教える側に結果を送っておきましょう。') : `合格まであと${need(L) - score}問。間違えた項目を読み直して、もう一度挑戦しましょう。`}</p>
+      ${miss.length ? `<h2 class="h2">間違えた問題（${miss.length}）</h2>${miss.map(w => { const i = byId(w.x.id), q = qOf(w.x); return `<div class="card miss"><p class="qt">${esc(q.t)}</p><p class="sub">あなたの答え：${w.k === undefined ? '（答えていません）' : esc(q.c[w.k])}</p><p><b>正しい答え：</b>${esc(q.c[q.a])}</p><p class="sub">${esc(q.why)}</p><a href="#item-${i.id}">「${esc(i.title)}」を読み直す →</a></div>`; }).join('')}` : ''}
+      <div class="btns"><button class="btn" type="button" data-act="t-again">もう一度（問題が入れかわります）</button><a class="btn ghost" href="#quiz">テストのトップへ</a></div></div>`;
+  }
+  const x = T.list[T.n], q = qOf(x), picked = T.ans[T.n], answered = Object.keys(T.ans).length, last = T.n === L - 1, it = byId(x.id);
+  return `<div class="narrow"><h1 class="h1">${esc(tName())}</h1><p class="sub">${T.n + 1} / ${L}問目・答えた問題 ${answered}/${L}${T.kind === 'all' ? '' : '・' + esc(it.title)}</p><div class="qbar"><i style="width:${pct(answered, L)}%"></i></div>
+    <section class="quiz" aria-label="問題"><p class="qt">${esc(q.t)}</p>${x.ord.map((k, j) => `<button class="choice${picked === k ? ' sel' : ''}" type="button" data-act="t-ans" data-k="${k}" aria-pressed="${picked === k}"><span class="mk" aria-hidden="true">${'ABC'[j]}</span><span>${esc(q.c[k])}</span></button>`).join('')}</section>
+    <div class="btns spread"><button class="btn ghost" type="button" data-act="t-prev"${T.n === 0 ? ' disabled' : ''}>← 前へ</button>${last ? '<button class="btn" type="button" data-act="t-grade">採点する</button>' : '<button class="btn" type="button" data-act="t-next">次へ →</button>'}</div>
+    ${last && answered < L ? `<p class="sub">まだ答えていない問題が${L - answered}問あります。答えずに採点すると、その問題は不正解になります。</p>` : ''}
+    <p><button class="link" type="button" data-act="t-quit">テストをやめる</button></p></div>`;
+};
+V.manual = () => {
+  const u = me(), lead = u && u.role === 'lead', w = lead ? editWhere(u) : '', can = w === 'cloud' || w === 'local', m = manNow();
+  return `<div class="narrow"><h1 class="h1">マニュアル</h1><p class="sub">${ITEMS.length}項目・${CATS.length}章${m && m.at ? `・${hm(m.at)} に編集` : ''}</p>
+  ${lead ? `<section class="card"><h2 class="h2">マニュアルを編集する</h2><p class="sub">${esc(whereNote(w))}</p>${can ? '<p class="sub">項目を開くと「編集」「削除」ができます。章の「＋ この章に項目を追加」から新しい項目を作れて、章のページの ↑↓ で並べかえられます。</p>' : w === 'signin' ? '<a class="btn sm" href="#staff">「進み具合」の画面へ</a>' : ''}</section>` : ''}
+  ${CATS.map(c => `<section class="card"><h2 class="h2"><a class="h2a" href="#cat-${c.id}">${esc(c.name)}</a></h2>${c.desc ? `<p class="sub">${esc(c.desc)}</p>` : ''}<ul class="list">${inCat(c.id).map(i => itemRow(i)).join('')}</ul>${can ? `<a class="btn sm ghost addi" href="#add-${c.id}">＋ この章に項目を追加</a>` : ''}</section>`).join('')}
+  ${can && m ? `<details class="card more"${askManReset ? ' open' : ''}><summary>編集前のマニュアルに戻す</summary>${askManReset
+    ? `<div class="box ask"><h3>編集前のマニュアルに戻しますか？</h3><p>${w === 'cloud' ? '新人みんなのアプリも、編集前のマニュアルに戻ります。' : 'このスマホで編集した内容が消えます。'}追加した項目もなくなります。</p><div class="btns"><button class="btn" type="button" data-act="man-reset-yes"${SAVING ? ' disabled' : ''}>戻す</button><button class="btn ghost" type="button" data-act="man-reset-no">やめる</button></div></div>`
+    : `<p class="sub">追加・編集・削除した内容をすべて取り消して、最初のマニュアルに戻します。</p><button class="btn ghost" type="button" data-act="man-reset">編集前に戻す</button>`}</details>` : ''}</div>`;
+};
+// 項目の編集・追加
+V.edit = id => {
+  const w = editWhere(me());
+  if (w !== 'cloud' && w !== 'local') return editGate(w);
+  const i = byId(id);
+  if (!i) return V.manual();
+  if (!ED || ED.isNew || ED.id !== id) ED = toForm(i);
+  return editForm();
+};
+V.add = cid => {
+  const w = editWhere(me());
+  if (w !== 'cloud' && w !== 'local') return editGate(w);
+  if (!ED || !ED.isNew) ED = blankForm(cid);
+  return editForm();
+};
+V.staff = id => {
+  const one = S.users.find(u => u.id === id && u.role === 'new');
+  if (one) {
+    const r = recOf(one.id), miss = ITEMS.filter(i => r.quiz[i.id] === 0), yet = ITEMS.filter(i => !r.done[i.id]);
+    return `<div class="narrow"><a class="back" href="#staff">← 新人の一覧</a><h1 class="h1">${esc(one.name)}さんの進み具合</h1>${one.cloud ? `<p class="sub">☁ 新人のスマホから自動で届いた記録です（${hm(one.upd)} 更新）</p>` : ''}${stampCard(one.id)}
+      <section class="card"><h2 class="h2">章ごとのテスト（合格 ${chPassed(r)}/${CATS.length}章）</h2><ul class="list">${CATS.map(c => { const l = lastCh(r, c.id); return `<li class="row"><span class="row-t"><b>${esc(c.name)}</b><span class="sub">前回：${esc(testLabel(l))}</span></span></li>`; }).join('')}</ul></section>
+      <section class="card"><h2 class="h2">全体チェックテスト</h2>${r.tests.length ? `<ul class="list">${r.tests.slice().reverse().map(t => `<li class="row"><span class="row-t"><b>${t.s}/${t.t}問 ${t.p ? '合格' : '不合格'}</b><span class="sub">${md(t.d)}</span></span></li>`).join('')}</ul>` : '<p class="sub">まだ受けていません。</p>'}</section>
+      <section class="card"><h2 class="h2">間違えた問題がある項目（${miss.length}）</h2>${miss.length ? `<ul class="list">${miss.map(i => itemRow(i)).join('')}</ul>` : '<p class="sub">ありません。</p>'}</section>
+      <section class="card"><h2 class="h2">まだの項目（${yet.length}）</h2>${yet.length ? `<ul class="list">${yet.map(i => itemRow(i)).join('')}</ul>` : '<p class="sub">すべて覚えました。</p>'}</section>
+      ${askRm === one.id ? `<div class="box ask"><h3>${esc(one.name)}さんを一覧から外しますか？</h3><p>${one.cloud ? `クラウドにある${esc(one.name)}さんの記録を消します。${esc(one.name)}さんがまたアプリを使うと、一覧にもどります。` : `このスマホにある${esc(one.name)}さんの記録が消えます。`}</p><div class="btns"><button class="btn" type="button" data-act="rm-yes" data-id="${esc(one.id)}">外す</button><button class="btn ghost" type="button" data-act="rm-no">やめる</button></div></div>`
+        : `<button class="link" type="button" data-act="rm" data-id="${esc(one.id)}">この一覧から外す</button>`}</div>`;
+  }
+  // 同じスマホで新人も使っているときは、クラウドに届いた同じ記録を2回並べない
+  const sentIds = new Set(S.users.filter(u => u.cloud).map(u => u.cloud));
+  const news = S.users.filter(u => u.role === 'new' && !(u.sent && sentIds.has(u.sent.id))), inCloud = leadCloud(me()) && CL.lead === 'in';
+  return `<div class="staff"><h1 class="h1">新人の進み具合</h1><p class="sub">${news.length ? (inCloud ? `新人${news.length}人の記録です（☁ は新人のスマホから自動で届いた記録）。` : `このスマホにある新人${news.length}人の記録です。`) + '名前をタップすると、まだの項目と間違えた問題が見られます。'
+      : inCloud ? 'まだ新人の記録がありません。新人がアプリで名前を登録すると、ここに表示されます。' : 'まだ新人の記録がありません。新人から届いたリンクをタップするか、届いた文章を下に貼り付けて取り込んでください。'}</p>
+    ${cloudCard(me())}
+    ${news.length ? `<ul class="list cards">${news.map(u => {
+      const r = recOf(u.id), n = doneCount(u.id), last = Object.values(r.done).sort().pop();
+      return `<li><a class="card person" href="#staff-${esc(u.id)}"><span class="p-top"><b>${esc(u.name)}</b><span class="sub">${[u.since ? '入店 ' + md(u.since) : '', u.cloud ? '☁ ' + hm(u.upd) : ''].filter(Boolean).join('・')}</span></span><span class="bar"><i style="width:${pct(n, ITEMS.length)}%"></i></span>
+        <span class="p-meta"><span><b>${n}</b>/${ITEMS.length}項目</span><span>章テスト 合格${chPassed(r)}/${CATS.length}</span><span>全体テスト ${esc(testLabel(lastTest(r)))}</span><span>最後のスタンプ ${md(last)}</span></span></a></li>`;
+    }).join('')}</ul>` : ''}
+    <form class="card imp" data-form="import"><label for="im"><b>新人から届いた記録を取り込む</b><br><span class="sub">届いたリンクをタップすれば自動で開きます。開かないときは、届いた文章をそのまま貼り付けてください。同じ名前の人は最新の記録に置きかわります。</span></label><textarea id="im" class="field" name="im" rows="4"></textarea>${impMsg ? `<p class="sub" role="alert">${esc(impMsg)}</p>` : ''}<button class="btn" type="submit">取り込む</button></form>
+    ${shareApp(true)}
+    ${inCloud ? `<details class="card more"><summary>クラウド（Firebase）のログイン</summary><p class="sub">${esc(CL.mail)} でログインしています。このスマホを他の人に渡すときは、ログインを解除してください。</p><button class="btn ghost" type="button" data-act="cl-out">ログインを解除する</button></details>` : ''}
+    <details class="card more"${pwMsg ? ' open' : ''}><summary>教える側のパスワードを変える</summary><form class="lock" data-form="pwchg"><label for="po">今のパスワード</label><input id="po" class="field" name="po" type="password" autocomplete="current-password">
+      <label for="pn1">新しいパスワード（${PW_MIN}文字以上）</label><input id="pn1" class="field" name="pn1" type="password" autocomplete="new-password"><label for="pn2">もう一度</label><input id="pn2" class="field" name="pn2" type="password" autocomplete="new-password">
+      ${pwMsg ? `<p class="err" role="alert">${esc(pwMsg)}</p>` : ''}<button class="btn" type="submit">変える</button></form></details>
+    ${resetBox()}${aboutLink}</div>`;
+};
+// 届いたリンク（#sn3-…）を開いたときの画面
+V.sn3 = code => {
+  const p = unpack3(code), u = me(), back = u ? (u.role === 'lead' ? 'staff' : 'home') : 'login';
+  if (!p) return `<div class="narrow"><h1 class="h1">記録を読み取れませんでした</h1><p>リンクが途中で切れているかもしれません。届いた文章を、取り込みの欄にそのまま貼り付けて試してください。</p><a class="btn" href="#${back}">もどる</a></div>`;
+  const n = Object.keys(p.rec.done).length, t = p.rec.tests.slice(-1)[0], toList = !u || u.role === 'lead';
+  return `<div class="narrow"><h1 class="h1">${esc(p.name)}さんの記録が届きました</h1>
+    <section class="card"><ul class="list got"><li>覚えた項目 <b>${n}/${ITEMS.length}</b></li><li>章ごとのテスト 合格 <b>${CATS.filter(c => (p.rec.ch[c.id] || []).some(x => x.p)).length}/${CATS.length}章</b></li><li>全体チェックテスト <b>${esc(testLabel(t))}</b></li></ul></section>
+    <div class="btns full">${toList ? `<button class="btn" type="button" data-act="imp-list" data-code="${esc(code)}">教える側の一覧に取り込む</button>` : ''}<button class="btn${toList ? ' ghost' : ''}" type="button" data-act="imp-me" data-code="${esc(code)}">自分の記録として戻す</button></div>
+    <p class="sub">「自分の記録として戻す」は、機種変更などで${esc(p.name)}さん本人が使うときだけ押してください。</p>
+    <p><a class="back" href="#${back}">取り込まずにもどる</a></p></div>`;
+};
+V.about = () => `<div class="narrow"><h1 class="h1">このアプリについて</h1>
+  <p>新人ナビは、飲食店の新人アルバイトが、勤務前や家でマニュアルを調べて、覚えたことを確かめるためのアプリです。</p>
+  <h2 class="h2">なぜ作ったか</h2><p>新人が分からないことを聞かずに自己判断し、提供ミスやクレームにつながる場面がありました。紙のマニュアルは探すのに時間がかかり、くり返し読まれにくいという課題もありました。</p>
+  <h2 class="h2">できること</h2><ul class="dots"><li>言葉で探せる検索（ひらがな・カタカナの違いも吸収）</li><li>お店のやり方に合わせた${ITEMS.length}項目のマニュアルと、すべての項目に「自分で判断しないで確認すること」</li><li>章ごとのテスト（問題と選択肢の順番が毎回ランダム）</li><li>全${ITEMS.length}問の全体チェックテスト（8割以上で合格）</li><li>覚えた項目にハンコがたまるスタンプカード</li><li>新人の記録は自動でクラウドに保存され、教える側は自分のスマホで全員の進み具合を見られる（GitHub Pages版）</li><li>LINEでも進み具合を送れ、教える側はリンクをタップするだけで一覧に取り込める</li><li>教える側は、マニュアルの項目を追加・編集・削除・並べかえでき、テスト問題も作れる（クラウドを使うと、新人みんなのアプリに反映される）</li><li>教える側の画面はパスワードで開く（新人が勝手に開けないように）</li></ul>
+  <h2 class="h2">しくみ</h2><p>HTML・CSS・JavaScriptだけで作った、1ファイルのWebアプリです。記録はまずスマホのブラウザ（localStorage）に保存し、GitHub Pages版では Firebase の Cloud Firestore にも送ります。新人は名前だけで使えるように匿名ログイン、教える側はメールアドレスとパスワードでログインします。「新人は自分の記録だけ書きこめる」「全員の記録を読めるのは教える側だけ」というきまりは、Firestore のセキュリティルールで決めています。電波がないときはスマホに残しておき、次に開いたときに送ります。編集したマニュアルは1つの文書にまとめて Firestore に置き、新人のアプリは開いたときに読みこみます（テストの途中では入れかえません）。</p><p>LINEで送るときは、記録をリンクの中に書きこんで受け渡します。教える側の画面を開くパスワードは、そのまま保存せず、SHA-256でハッシュにしてスマホに保存します。</p>
+  ${cloudState()}
+  ${shareApp(false)}
+  <p class="note">店名は伏せて「${esc(STORE)}」としています。マニュアルの内容は、お店のやり方とすり合わせて作りました。</p>${me() ? '' : '<p><a class="back" href="#login">← 利用者を選ぶ</a></p>'}</div>`;
+
+// ===== 8. 画面の切り替え（URLの#で今の画面を表す） =====
+const TABS = {
+  new:[['home', 'ホーム', 'home'], ['search', 'さがす', 'search'], ['check', 'チェック', 'check'], ['quiz', 'テスト', 'quiz']],
+  lead:[['staff', '進み具合', 'staff'], ['manual', 'マニュアル', 'book'], ['search', 'さがす', 'search']]
+};
+let cur = '';
+const render = keep => {
+  const y = window.scrollY, u = me();
+  const h = decodeURIComponent(location.hash.slice(1)) || 'home', cut = h.indexOf('-');
+  let name = cut < 0 ? h : h.slice(0, cut);
+  const arg = cut < 0 ? '' : h.slice(cut + 1);
+  if (!V[name]) name = 'home';
+  if (!u && !['about', 'sn3'].includes(name)) name = 'login';
+  if (u && name === 'login') name = u.role === 'lead' ? 'staff' : 'home';
+  if (u && u.role === 'lead' && ['home', 'check', 'quiz', 'test'].includes(name)) name = 'staff';
+  if ((!u || u.role === 'new') && ['staff', 'edit', 'add'].includes(name)) name = u ? 'home' : 'login';
+  if (name !== cur) { impMsg = ''; askReset = false; askRm = ''; pwMsg = ''; ED = null; askDel = ''; askManReset = false; if (name !== 'login') LOCK = null; }
+  if (manPending && name !== 'test') { manPending = false; useManual(); T = null; toast('マニュアルが新しくなりました'); }
+  cur = name;
+  $('#view').innerHTML = V[name](arg);
+  if (['staff', 'manual', 'cat', 'item', 'edit', 'add'].includes(name)) setTimeout(leadTick);   // 教える側は、クラウドにログインしているか確かめる
+  $('#who').innerHTML = u ? `<span>${esc(u.name)}</span><small>${u.role === 'lead' ? '教える側' : '新人'}・切りかえ</small>` : '<span>ようこそ</span>';
+  const tabs = $('#tabs');
+  tabs.hidden = !u;
+  if (u) {
+    const on = {item:u.role === 'lead' ? 'manual' : 'home', cat:u.role === 'lead' ? 'manual' : 'home', edit:'manual', add:'manual', test:'quiz', about:'', sn3:''}[name] ?? name;
+    tabs.innerHTML = TABS[u.role].map(([k, label, ic]) => `<a href="#${k}"${k === on ? ' aria-current="page"' : ''}>${icon(ic)}<span>${label}</span></a>`).join('');
+  }
+  if (keep) { window.scrollTo(0, y); return; }
+  window.scrollTo(0, 0);
+  const q = name === 'search' && $('#q'), pf = name === 'login' && LOCK && ($('#pw') || $('#pw1'));
+  if (q) { q.focus({preventScroll:true}); q.setSelectionRange(q.value.length, q.value.length); }
+  else if (pf) pf.focus({preventScroll:true});
+  else $('#view').focus({preventScroll:true});
+};
+const go = name => { if (location.hash.slice(1) === name) render(); else location.hash = name; };
+window.addEventListener('hashchange', () => render());
+
+// ===== 9. 操作 =====
+const login = (id, next) => { S.me = id; T = null; QA = {}; showEx = false; LOCK = null; save(); go(next || (S.users.find(x => x.id === id).role === 'lead' ? 'staff' : 'home')); };
+const askPw = (u, next) => { LOCK = u.pw ? {kind:'enter', id:u.id, next} : {kind:'set', id:u.id, next}; };
+const focusPw = () => { const f = $('#pw') || $('#pw1'); if (f) f.focus(); };
+const copyText = (txt, el, ok) => {
+  const fallback = () => { if (el) { if (el.select) { el.focus(); el.select(); } else { const s = getSelection(), rg = document.createRange(); rg.selectNodeContents(el); s.removeAllRanges(); s.addRange(rg); } } toast('長押しして、コピーしてください'); };
+  try { navigator.clipboard.writeText(txt).then(() => toast(ok), fallback); } catch (err) { fallback(); }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const act = b.dataset.act, id = b.dataset.id, u = me();
+  if (act === 'login') { const x = S.users.find(v => v.id === id); if (x && x.role === 'lead') { askPw(x); render(); } else login(id); }
+  else if (act === 'lock-cancel') { LOCK = null; askReset = false; render(); }
+  else if (act === 'switch') { if (u) { S.me = ''; save(); } LOCK = null; go('login'); }
+  else if (act === 'sample') { S = SAMPLE(); save(); useManual(); toast('デモ用のサンプルを入れました'); render(); }
+  else if (act === 'toggle' && u) {
+    const r = recOf(u.id);
+    if (r.done[id]) { delete r.done[id]; toast('スタンプを外しました'); }
+    else { r.done[id] = today(); fresh = id; toast('スタンプを押しました'); }
+    save(); sync(); render(true);
+  }
+  else if (act === 'ans' && u) {
+    const i = byId(id), k = Number(b.dataset.k), ok = k === i.qs[0].a;
+    QA[id] = k;
+    if (u.role === 'new') {
+      const r = recOf(u.id);
+      r.quiz[id] = ok ? 1 : 0;
+      if (ok && !r.done[id]) { r.done[id] = today(); fresh = id; toast('正解！ スタンプを押しました'); }
+      save(); sync();
+    }
+    render(true);
+  }
+  else if (act === 'retry') { delete QA[id]; render(true); }
+  else if (act === 'ct-start') { newTest('ch', id); go('test'); }
+  else if (act === 't-open') { if (T && (T.res || T.kind !== 'all')) T = null; go('test'); }
+  else if (act === 't-start') { newTest('all'); render(); }
+  else if (act === 't-again' && T) { newTest(T.kind, T.cat); render(); }
+  else if (act === 't-ans' && T) {
+    const at = T.n;
+    T.ans[at] = Number(b.dataset.k);
+    render(true);
+    if (at < T.list.length - 1) setTimeout(() => { if (T && !T.res && T.n === at) { T.n++; render(); } }, 260);
+  }
+  else if (act === 't-prev' && T) { T.n = Math.max(0, T.n - 1); render(); }
+  else if (act === 't-next' && T) { T.n = Math.min(T.list.length - 1, T.n + 1); render(); }
+  else if (act === 't-quit') { T = null; go('quiz'); }
+  else if (act === 't-grade' && T && u) {
+    const r = recOf(u.id), miss = [], L = T.list.length;
+    let score = 0;
+    T.list.forEach((x, n) => {
+      const k = T.ans[n], ok = k === qOf(x).a;
+      if (ok) score++; else miss.push({x, k});
+      r.quiz[x.id] = ok ? 1 : 0;
+    });
+    const pass = score >= need(L), rec = {d:today(), s:score, t:L, p:pass};
+    if (T.kind === 'all') r.tests = [...r.tests, rec].slice(-10);
+    else r.ch[T.cat] = [...(r.ch[T.cat] || []), rec].slice(-5);
+    T.res = {score, pass, miss};
+    save(); sync(); render();
+    toast(pass ? '合格です！' : '採点しました');
+  }
+  else if (act === 'export') { showEx = true; render(true); }
+  else if (act === 'copy') { const ta = $('#ex'); copyText(ta ? ta.value : '', ta, 'コピーしました。LINEに貼り付けて送ってください'); }
+  else if (act === 'copy-link') copyText(APP, $('#applink'), 'リンクをコピーしました');
+  else if (act === 'imp-list' || act === 'imp-me') {
+    const p = unpack3(b.dataset.code);
+    if (!p) return;
+    const nu = applyImport(p, act === 'imp-me');
+    if (act === 'imp-me') { toast(p.name + 'さんの記録を戻しました'); login(nu.id); sync(); }
+    else if (u && u.role === 'lead') { toast(p.name + 'さんの記録を取り込みました'); go('staff-' + nu.id); }
+    else {
+      const leads = S.users.filter(x => x.role === 'lead');
+      if (leads.length === 1) { askPw(leads[0], 'staff-' + nu.id); toast('取り込みました。パスワードを入れると一覧で見られます'); }
+      else toast('取り込みました。' + (leads.length ? '教える側の名前を選んでください' : '教える側として名前を登録してください'));
+      go('login');
+    }
+  }
+  else if (act === 'hot') { SQ = b.dataset.q; const q = $('#q'); if (q) q.value = SQ; $('#results').innerHTML = results(SQ); }
+  else if (act === 'rm') { askRm = id; render(true); }
+  else if (act === 'rm-no') { askRm = ''; render(true); }
+  else if (act === 'rm-yes') {
+    const x = S.users.find(v => v.id === id);
+    const drop = () => { S.users = S.users.filter(v => v.id !== id); delete S.rec[id]; askRm = ''; save(); toast('一覧から外しました'); go('staff'); };
+    if (!x || !x.cloud) drop();
+    else if (navigator.onLine === false) toast('インターネットにつながっていません');
+    else {   // クラウドの記録は、クラウドからも消す（消せるのは教える側だけ）
+      b.disabled = true;
+      fbApp('lead').then(L => L.m.fs.deleteDoc(L.m.fs.doc(L.db, 'members', x.cloud))).then(drop, e => { b.disabled = false; toast(cloudMsg(e, true)); });
+    }
+  }
+  else if (act === 'cl-get') cloudFetch();
+  else if (act === 'cl-retry') { CL.lead = ''; CL.leadErr = ''; render(true); }
+  else if (act === 'cl-out') {   // このスマホでのクラウドのログインを解除して、読みこんだ記録も消す
+    if (u) delete u.cloudMail;
+    dropCloud(); CL.lead = 'out'; CL.mail = ''; CL.at = 0; CL.leadErr = '';
+    fbApp('lead').then(L => L.m.auth.signOut(L.auth)).catch(() => {});
+    toast('クラウドのログインを解除しました'); render(true);
+  }
+  // --- マニュアルの編集（教える側） ---
+  else if (act === 'q-add' && ED) { const f = $('#view form[data-form=item-save]'); if (f) collect(f); ED.qs.push(blankQ()); render(true); const t = $('#qt' + (ED.qs.length - 1)); if (t) t.focus(); }
+  else if (act === 'del') { askDel = id; render(true); }
+  else if (act === 'del-no') { askDel = ''; render(true); }
+  else if (act === 'del-yes' && !SAVING) {
+    const gone = byId(id);
+    if (!gone) return;
+    if (ITEMS.length < 2) { toast('最後の1項目は削除できません'); return; }
+    SAVING = true; render(true);
+    saveManual(dropItem(clone(ITEMS), id), ORDER.slice()).then(() => { SAVING = false; askDel = ''; toast(`「${gone.title}」を削除しました`); go('cat-' + gone.cat); },
+      e => { SAVING = false; render(true); toast(editMsg(e)); });
+  }
+  else if (act === 'mv' && !SAVING) {   // 章の中で、1つ上か下と入れかえる
+    const list = inCat((byId(id) || {}).cat), k = list.findIndex(i => i.id === id), other = list[k + Number(b.dataset.d)];
+    if (k < 0 || !other) return;
+    const items = clone(ITEMS), a = items.findIndex(i => i.id === id), c = items.findIndex(i => i.id === other.id);
+    [items[a], items[c]] = [items[c], items[a]];
+    SAVING = true; render(true);
+    saveManual(items, ORDER.slice()).then(() => { SAVING = false; render(true); }, e => { SAVING = false; render(true); toast(editMsg(e)); });
+  }
+  else if (act === 'man-reset') { askManReset = true; render(true); }
+  else if (act === 'man-reset-no') { askManReset = false; render(true); }
+  else if (act === 'man-reset-yes' && !SAVING) {
+    SAVING = true; render(true);
+    resetManual().then(() => { SAVING = false; askManReset = false; toast('編集前のマニュアルに戻しました'); render(); }, e => { SAVING = false; render(true); toast(editMsg(e)); });
+  }
+  else if (act === 'reset') { askReset = true; render(true); }
+  else if (act === 'reset-no') { askReset = false; render(true); }
+  else if (act === 'reset-yes') {
+    S = EMPTY(); T = null; askReset = false; LOCK = null; save(); useManual();
+    if (CL.apps.lead) fbApp('lead').then(L => L.m.auth.signOut(L.auth)).catch(() => {});
+    CL.lead = ''; CL.mail = ''; CL.at = 0; CL.leadErr = '';
+    toast('このスマホの記録を消しました'); go('login'); render();
+  }
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-form]');
+  if (!f) return;
+  e.preventDefault();
+  const kind = f.dataset.form;
+  if (kind === 'search') {
+    SQ = f.elements.q.value;
+    if (cur === 'search') $('#results').innerHTML = results(SQ); else go('search');
+  } else if (kind === 'add') {
+    const nm = f.elements.nm.value.trim().slice(0, 12);
+    if (!nm) { f.elements.nm.focus(); toast('名前を入れてください'); return; }
+    const role = e.submitter && e.submitter.dataset.role === 'lead' ? 'lead' : 'new';
+    const lead = S.users.find(v => v.role === 'lead');
+    if (role === 'lead' && lead) { toast(`このスマホの教える側は、${lead.name}さんです`); askPw(lead); render(); return; }
+    if (role === 'lead') { LOCK = {kind:'set', name:nm}; render(); return; }
+    const nu = {id:'u' + Date.now().toString(36), name:nm, role, since:today()};
+    S.users.push(nu); S.rec[nu.id] = {done:{}, quiz:{}, tests:[], ch:{}};
+    login(nu.id); sync();
+  } else if (kind === 'cl-in') {   // 教える側：Firebase に登録したメールアドレスとパスワードでログイン
+    const mail = f.elements.cm.value.trim(), pass = f.elements.cp.value, x = me();
+    CL.typed = mail;
+    if (!mail || !pass) { CL.leadErr = 'メールアドレスとパスワードを入れてください。'; render(true); return; }
+    CL.busy = true; CL.leadErr = ''; render(true);
+    fbApp('lead').then(L => L.m.auth.signInWithEmailAndPassword(L.auth, mail, pass)).then(cred => {
+      CL.busy = false; CL.lead = 'in'; CL.mail = cred.user.email || mail; CL.typed = '';
+      if (x) { x.cloudMail = CL.mail; save(); }
+      toast('クラウドにログインしました');
+      cloudFetch();
+    }, e => { CL.busy = false; CL.leadErr = cloudMsg(e, true); render(true); });
+  } else if (kind === 'item-save' && ED && !SAVING) {   // 教える側：項目を保存する
+    collect(f);
+    const {item, err} = fromForm(ED, ED.isNew ? '' : ED.id);
+    const showErr = m => { ED.err = m; ED.busy = false; render(true); const el = $('#ederr'); if (el) el.scrollIntoView({block:'center'}); };
+    if (err) { showErr(err); return; }
+    const items = clone(ITEMS), order = ORDER.slice();
+    if (ED.isNew) { item.id = newId(); order.push(item.id); putInCat(items, item); }
+    else {
+      const k = items.findIndex(x => x.id === item.id);
+      if (k < 0) { showErr('この項目は、ほかの画面で削除されています。'); return; }
+      if (items[k].cat === item.cat) items[k] = item; else { items.splice(k, 1); putInCat(items, item); }
+    }
+    ED.busy = true; ED.err = ''; SAVING = true; render(true);
+    saveManual(items, order).then(() => { SAVING = false; ED = null; toast('保存しました'); go('item-' + item.id); }, e => { SAVING = false; showErr(editMsg(e)); });
+  } else if (kind === 'pwset' && LOCK) {
+    const a = f.elements.pw1.value, b = f.elements.pw2.value;
+    if (a.length < PW_MIN) { LOCK.msg = `パスワードは${PW_MIN}文字以上にしてください。`; render(true); focusPw(); return; }
+    if (a !== b) { LOCK.msg = '2つのパスワードが同じではありません。'; render(true); focusPw(); return; }
+    let x = LOCK.id && S.users.find(v => v.id === LOCK.id);
+    if (!x) { x = {id:'u' + Date.now().toString(36), name:LOCK.name, role:'lead', since:''}; S.users.push(x); S.rec[x.id] = {done:{}, quiz:{}, tests:[], ch:{}}; }
+    x.pw = mkPw(a);
+    toast('パスワードを決めました');
+    login(x.id, LOCK.next);
+  } else if (kind === 'pwin' && LOCK) {
+    const x = S.users.find(v => v.id === LOCK.id);
+    if (!pwOk(x, f.elements.pw.value)) { LOCK.msg = 'パスワードが違います。'; render(true); focusPw(); return; }
+    login(x.id, LOCK.next);
+  } else if (kind === 'pwchg') {
+    const x = me(), a = f.elements.pn1.value;
+    if (!x || x.role !== 'lead') return;
+    if (x.pw && !pwOk(x, f.elements.po.value)) pwMsg = '今のパスワードが違います。';
+    else if (a.length < PW_MIN) pwMsg = `新しいパスワードは${PW_MIN}文字以上にしてください。`;
+    else if (a !== f.elements.pn2.value) pwMsg = '新しいパスワードが2つで同じではありません。';
+    else { x.pw = mkPw(a); pwMsg = ''; save(); toast('パスワードを変えました'); render(true); return; }
+    render(true);
+  } else if (kind === 'import' || kind === 'restore') {
+    const p = readText(f.elements[kind === 'import' ? 'im' : 'rc'].value);
+    if (!p) { impMsg = p === undefined ? '記録が見つかりません。届いた文章をそのまま貼り付けてください。' : '記録を読み取れませんでした。途中で切れていないか確認してください。'; render(true); return; }
+    impMsg = '';
+    const nu = applyImport(p, kind === 'restore');
+    if (kind === 'restore') { toast(p.name + 'さんの記録を戻しました'); login(nu.id); sync(); }
+    else { toast(p.name + 'さんの記録を取り込みました'); render(true); }
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q' && cur === 'search') { SQ = e.target.value; $('#results').innerHTML = results(SQ); }
+});
+
+// ===== 10. 起動 =====
+$('#store').textContent = STORE;
+const start = d => {
+  S = d && d.v === 2 && Array.isArray(d.users) ? d : load();
+  const u = me();
+  if (u && u.role === 'lead') { S.me = ''; save(); }
+  useManual();   // 編集したマニュアルがあれば使う
+  render();
+  sync();   // 送れていない記録があれば送る
+  manualFetch();   // クラウドのマニュアルが新しくなっていないか確かめる
+};
+window.claude?.hot?.snapshot?.(() => S);
+const boot = () => { if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {}); };
+// GitHub Pages 版は、Firebase の設定ファイルを読んでから始める
+if (HOSTED) loadCfg().then(boot); else boot();
+}
+</script>
+</body>
+</html>

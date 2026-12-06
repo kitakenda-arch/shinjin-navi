@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 教える側：Firebase に登録したメールアドレスとパスワードでログインした人
+    // lead@example.com を、教える側のメールアドレス（半角・小文字）に書きかえて使う
+    function isLead() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.auth.token.email == 'lead@example.com';
+    }
+
+    // 新人の記録の形：決まった項目だけ・持ち主は自分・時刻はサーバーの時刻
+    function okRecord() {
+      return request.resource.data.keys().hasOnly(['owner', 'name', 'code', 'at', 'v'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.code is string
+        && request.resource.data.code.size() <= 6000
+        && request.resource.data.at == request.time;
+    }
+
+    // 新人の記録
+    match /members/{id} {
+      // 全員の記録を読めるのは、教える側だけ（新人はほかの人の記録を読めない）
+      allow read: if isLead();
+      // 新人（匿名ログイン）は、自分のログインIDで始まる名前の記録だけ作れる
+      allow create: if request.auth != null
+        && id.matches(request.auth.uid + '-[A-Za-z0-9]+')
+        && okRecord();
+      // 書きかえられるのは、その記録の持ち主だけ
+      allow update: if request.auth != null
+        && resource.data.owner == request.auth.uid
+        && okRecord();
+      // 消せるのは、教える側と持ち主
+      allow delete: if isLead()
+        || (request.auth != null && resource.data.owner == request.auth.uid);
+    }
+
+    // マニュアル（教える側が編集したもの）
+    match /manual/{docId} {
+      // だれでも読める（アプリと同じく公開）
+      allow read: if true;
+      // 書きかえ・削除できるのは、教える側だけ
+      allow create, update: if isLead()
+        && docId == 'current'
+        && request.resource.data.keys().hasOnly(['json', 'at', 'v'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() <= 300000
+        && request.resource.data.at == request.time;
+      allow delete: if isLead();
+    }
+  }
+}
