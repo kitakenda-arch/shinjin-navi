@@ -2,7 +2,8 @@
 
 飲食店の新人アルバイトが、勤務前や家でマニュアルを調べ、覚えたことをテストで確かめるためのWebアプリです。スマホのブラウザで動きます。
 
-アプリは、このリポジトリの GitHub Pages で公開しています（Settings → Pages に表示されるURL）。
+- アプリ：https://kitakenda-arch.github.io/shinjin-navi/
+- 作品の説明（背景・画面・しくみ）：https://kitakenda-arch.github.io/shinjin-navi/portfolio.html
 
 ## 作ったきっかけ
 
@@ -87,6 +88,7 @@
 ## ファイル
 
 - `index.html`：アプリ本体
+- `portfolio.html`：作品の説明ページ（背景・画面・しくみ）
 - `firebase-config.js`：Firebase の設定（クラウド保存を使うときに置く）
 - `firestore.rules`：Firestore のセキュリティルール（Firebase の画面に貼って使う）
 - `README.md`：この説明
